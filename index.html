@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Freie Woche</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
+<style>
+/* VOICE: assistente de viagem prático, calmo, direto
+   IDEA: painel de partidas de estação italiana / bilhete de trem
+   PICTURE: faixa vermelha com AGORA/PRÓXIMO + mapa com ponto azul
+   COLOUR and TYPE: vermelho Frecciarossa, branco, tinta escura, amarelo sinalização; Barlow Condensed + Barlow
+   LAYOUT: coluna única para celular; faixa, mapa, linha do tempo, tarefas */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#111214);--card:light-dark(#fff,#1b1d21);--ink:light-dark(#17181b,#eeeeec);--mute:light-dark(#6b6d72,#a1a3a8);--line:light-dark(#e3e1dc,#2c2f35);--red:#c8102e;--red2:#9e0c23;--yel:#ffcc00;--ok:#1f7a4d;--warn:#b45309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,.big,.t{font-family:"Barlow Condensed",Barlow,sans-serif}
+.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px}
+.row{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.clock{font:700 44px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.sub{opacity:.85;font-size:14px}
+.panel{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;margin-top:12px}
+.lab{font-size:13px;opacity:.85}
+.big{font-size:28px;font-weight:700;line-height:1.1;margin:2px 0}
+.cd{display:inline-block;background:var(--yel);color:#17181b;font:700 18px/1 "Barlow Condensed";padding:5px 8px;border-radius:6px;margin-top:6px}
+.where{margin-top:8px;font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{appearance:none;border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:600 15px Barlow,sans-serif;background:#fff;color:var(--red2);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+#map{height:42vh;min-height:280px;border-bottom:1px solid var(--line)}
+.sec{padding:18px 16px}
+h2{font-size:24px;margin:0 0 10px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:600 15px Barlow;cursor:pointer}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dnote{color:var(--mute);font-size:14px;margin:8px 0 4px}
+ol.tl{list-style:none;margin:8px 0 0;padding:0}
+.ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev .t{font-size:22px;font-weight:700;white-space:nowrap}
+.ev.past{opacity:.45}
+.ev.now{background:light-dark(#fff4d1,#2b2512);margin:0 -16px;padding:12px 16px;border-left:5px solid var(--yel)}
+.ev b{font-weight:600}
+.ev .n{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px;background:light-dark(#fdecc8,#3a2d0c);color:var(--warn)}
+.k{font-size:12px;color:var(--mute)}
+.lnk{font-size:14px;color:var(--red);font-weight:600;text-decoration:none;margin-right:12px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task input{width:24px;height:24px;margin-top:2px;accent-color:var(--red);flex:none}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.due{font-size:13px;color:var(--mute)}.due.late{color:var(--red);font-weight:600}
+.sim{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sim input{font:16px Barlow;padding:9px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.foot{color:var(--mute);font-size:13px;padding:0 16px 28px}
+.gps{font-size:14px;margin-top:8px}
+.me{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35)}
+.pin{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px Barlow;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.cur{background:#17181b;color:var(--yel)}
+@media(prefers-reduced-motion:no-preference){.cd{transition:transform .2s}.ev.now{animation:pulse 2.4s ease-in-out 2}}
+@keyframes pulse{50%{background:light-dark(#ffe9a3,#3a3214)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row"><div><div class="sub" id="today">Horário da Europa</div><div class="clock" id="clock">--:--</div></div>
+  <div class="sub" id="phase"></div></div>
+  <div class="panel" id="nowP"><div class="lab">AGORA · onde deveríamos estar</div><div class="big" id="nowT">Carregando…</div><div class="sub" id="nowN"></div><div class="where" id="nowW"></div></div>
+  <div class="panel" id="nextP"><div class="lab">PRÓXIMO PASSO</div><div class="big" id="nextT"></div><div class="sub" id="nextN"></div><span class="cd" id="nextC"></span><div class="where" id="nextW"></div>
+    <div class="btns"><a class="btn" id="routeBtn" target="_blank" rel="noopener">Rota até lá</a><button class="btn ghost" id="gpsBtn" type="button">Ligar GPS</button><button class="btn ghost" id="meBtn" type="button">Centralizar em mim</button></div>
+    <div class="gps" id="gpsS">GPS desligado. Toque em "Ligar GPS" para ver onde vocês estão.</div></div>
+</header>
+<div id="map" aria-label="Mapa do dia"></div>
+<section class="sec">
+  <h2>Programação</h2>
+  <div class="days" id="days" role="tablist"></div>
+  <div class="dnote" id="dnote"></div>
+  <ol class="tl" id="tl"></ol>
+</section>
+<section class="sec">
+  <h2>Precisamos fazer</h2>
+  <div id="tasks"></div>
+</section>
+<section class="sec">
+  <h2>Testar outro horário</h2>
+  <div class="sim"><input type="datetime-local" id="simIn" min="2026-12-24T00:00" max="2027-01-02T23:59"><button class="btn dark" id="simGo" type="button">Simular</button><button class="btn dark" id="simOff" type="button">Voltar ao agora</button></div>
+  <p class="dnote">Horário da Europa (Alemanha, Suíça e Itália, UTC+1). Serve para ver como o app se comporta em qualquer momento da viagem.</p>
+</section>
+<p class="foot">Itens marcados "a confirmar" não foram verificados em fonte oficial. Distâncias são em linha reta; tempo a pé estimado em 4,5 km/h × 1,3. Bilhetes e códigos: nos PDFs e apps.</p>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const C={"fra":[50.052932,8.569915],"basel":[47.547623,7.589642],"zhb":[47.378101,8.539364],"fassbind":[47.38942,8.522042],"chur":[46.853556,9.529646],"samedan":[46.533812,9.873256],"pontresina":[46.490696,9.896398],"tirano":[46.215738,10.166609],"sondrio_st":[46.167199,9.872904],"stelvio":[46.170381,9.895008],"milano_c":[45.485879,9.204262],"verona_pn":[45.429182,10.982371],"felice":[45.437682,10.991456],"leoncino":[45.438161,10.994268],"arena":[45.439021,10.994932],"bra":[45.438786,10.993678],"mazzini":[45.440998,10.995462],"erbe":[45.443059,10.997173],"signori":[45.443466,10.998079],"arsenale":[45.442606,10.988812],"dudecope":[45.441665,10.994751],"sanzeno":[45.442582,10.97923],"castelvecchio":[45.439597,10.987395],"lamberti":[45.442979,10.997717],"anastasia":[45.44536,11.000245],"giulietta":[45.442005,10.998619],"duomo_vr":[45.447232,10.997075],"pontepietra":[45.447853,11.000103],"giusti":[45.443677,11.007581],"csp":[45.448017,11.002973],"vecia":[45.439634,10.990836],"termini":[41.901195,12.501671],"colosseo":[41.890942,12.491903],"platano":[41.878069,12.476679],"testaccio_m":[41.877602,12.47358],"sanpietro":[41.902157,12.45371],"trastevere":[41.889564,12.470508],"campo":[41.895577,12.472159],"navona":[41.898928,12.473118],"pantheon":[41.898616,12.476833],"trevi":[41.900978,12.483285],"kiko_corso":[41.904208,12.479152],"spagna":[41.905639,12.482358],"aranci":[41.884926,12.480451],"malta":[41.882849,12.47855],"circo":[41.886158,12.485309],"rogoredo":[45.433595,9.238601],"berlin":[52.524636,13.369861],"foro":[41.891641,12.48673],"piramide":[41.874862,12.482477],"ottaviano":[41.909464,12.458462],"palatino":[41.889306,12.487109]};
+
+const DAYS={
+"2026-12-24":"Qui 24 · Embarque",
+"2026-12-25":"Sex 25 · Frankfurt → Zurique",
+"2026-12-26":"Sáb 26 · Bernina",
+"2026-12-27":"Dom 27 · Milão → Verona",
+"2026-12-28":"Seg 28 · Verona",
+"2026-12-29":"Ter 29 · Verona → Roma",
+"2026-12-30":"Qua 30 · Roma, Vaticano",
+"2026-12-31":"Qui 31 · Roma, centro",
+"2027-01-01":"Sex 1º · Roma → Zurique → trem noturno",
+"2027-01-02":"Sáb 2 · Berlim"};
+const DNOTE={"2026-12-24":"Voo direto GRU → Frankfurt. Horário de saída: ver bilhete (horário de Brasília).","2026-12-26":"O bilhete Chur–Tirano deixa descer no caminho (sugestão: Poschiavo).","2027-01-01":"Bilhete do NightJet tem que estar IMPRESSO em A4."};
+
+// [dia, hora, duração min (0 = até o próximo), título, local, nota, aConfirmar, modo do mapa]
+const E=[
+["2026-12-25","14:55",0,"Pouso em Frankfurt","fra","Controle de fronteira (EES). Depois, ir à estação de longa distância (Fernbahnhof).",0,"walking"],
+["2026-12-25","17:52",175,"ICE 201 → Basel SBB (chega 20:47)","fra","O bilhete vale para os dois: viajar juntos, com passaporte.",0,"transit"],
+["2026-12-25","21:07",53,"IC 789 Basel (plat. 8) → Zürich HB 22:00","basel","Troca de 20 min. Chega na plataforma 18.",0,"walking"],
+["2026-12-25","22:30",0,"Check-in Hotel Züri by Fassbind","fassbind","Pagar CHF 7 de taxa. Pedir a breakfast box.",0,"transit"],
+["2026-12-26","06:30",0,"Café da manhã / breakfast box","fassbind","",0,"walking"],
+["2026-12-26","07:07",75,"IC 1057 Zürich HB → Chur 08:22","zhb","Amarrado a esse trem.",0,"transit"],
+["2026-12-26","08:58",107,"IR 38 Chur (plat. 10) → Samedan 10:45","chur","Troca de 2 min em Samedan, plataforma 2 → 3.",0,"walking"],
+["2026-12-26","10:45",19,"Samedan → Pontresina 10:55, depois RE9 11:04","samedan","",0,"walking"],
+["2026-12-26","11:04",116,"RE9 Bernina → Tirano 13:00","pontresina","Sentem do lado direito para o vale. Podem descer em Poschiavo.",0,"walking"],
+["2026-12-26","13:00",0,"Tempo livre em Tirano","tirano","Trem regional para Sondrio aos :08 de cada hora (31 min).",0,"walking"],
+["2026-12-26","17:08",31,"Regional Tirano → Sondrio","tirano","Horário escolhido como exemplo: há trem a cada hora aos :08. Comprar bilhete (€3,80).",1,"walking"],
+["2026-12-26","18:00",0,"Check-in Affittacamere Stelvio","stelvio","Pagar €59 EM DINHEIRO. Combinar saída às 05:00.",0,"walking"],
+["2026-12-27","05:00",28,"Sair para a estação de Sondrio","sondrio_st","",0,"walking"],
+["2026-12-27","05:28",133,"Regional Sondrio → Milano Centrale 07:41","sondrio_st","Comprar após a troca de horário de inverno (~13/12).",1,"walking"],
+["2026-12-27","07:45",0,"Milão: café da manhã, KIKO da Centrale, comprar almoço","milano_c","KIKO dentro da estação, 08–21h.",0,"walking"],
+["2026-12-27","11:44",74,"Frecciarossa 9723 → Verona Porta Nuova 12:58","milano_c","Assento 8A. Almoço no trem.",0,"walking"],
+["2026-12-27","13:10",10,"Deixar mochilas na Casa Felice","felice","Confirmar com o anfitrião (contato no Booking).",1,"walking"],
+["2026-12-27","13:20",15,"Trocar voucher do Verona Card","leoncino","Via Leoncino 61. Pedir a reserva da Casa di Giulietta: seg 28, 14h.",1,"walking"],
+["2026-12-27","13:35",45,"Arena","arena","Última entrada 18h.",0,"walking"],
+["2026-12-27","14:20",25,"Mercado de Natal da Piazza Bra","bra","Último dia dos mercados.",0,"walking"],
+["2026-12-27","14:45",30,"KIKO (Via Mazzini)","mazzini","Horário de domingo não confirmado.",1,"walking"],
+["2026-12-27","15:15",60,"Check-in e descanso","felice","Pagar €14 de taxa.",0,"walking"],
+["2026-12-27","16:15",60,"Piazza delle Erbe + mercado da Piazza dei Signori","erbe","",0,"walking"],
+["2026-12-27","17:15",30,"Caminhada até o Arsenale","arsenale","~20 min.",0,"walking"],
+["2026-12-27","17:45",60,"Patinação no gelo","arsenale","€10/h com patins. Levar luvas. Horário divergente entre fontes.",1,"walking"],
+["2026-12-27","19:30",0,"Jantar: Pizzeria Du de Cope","dudecope","Domingo, jantar a partir das 18h30.",0,"walking"],
+["2026-12-28","09:00",35,"Café da manhã na Casa Felice","felice","",0,"walking"],
+["2026-12-28","09:35",25,"Caminhada até San Zeno","sanzeno","~25 min.",0,"walking"],
+["2026-12-28","10:00",45,"Basilica di San Zeno","sanzeno","Seg 10h–17h.",0,"walking"],
+["2026-12-28","10:45",45,"Castelvecchio + Ponte Scaligero (por fora)","castelvecchio","Museu fechado na segunda.",0,"walking"],
+["2026-12-28","11:30",45,"Torre dei Lamberti","lamberti","Fecha 18h (site com dois horários).",0,"walking"],
+["2026-12-28","12:15",30,"Sant'Anastasia","anastasia","Seg 10h–17h30.",0,"walking"],
+["2026-12-28","12:45",75,"Almoço perto da Piazza delle Erbe","erbe","",0,"walking"],
+["2026-12-28","14:00",45,"Casa di Giulietta","giulietta","Na segunda abre só às 14h. Ingresso nominal com horário.",0,"walking"],
+["2026-12-28","14:45",40,"Duomo","duomo_vr","Seg 10h–17h30.",0,"walking"],
+["2026-12-28","15:25",60,"Ponte Pietra → Giardino Giusti","giusti","Entrar antes das 16h (horário a confirmar).",1,"walking"],
+["2026-12-28","16:25",50,"Castel San Pietro · pôr do sol ~16:45","csp","Funicular ou 15 min a pé.",0,"walking"],
+["2026-12-28","17:15",105,"Casa Felice: descanso e trocar de roupa","felice","",0,"walking"],
+["2026-12-28","19:00",0,"Jantar: La Vecia Mescola","vecia","Reservar: WhatsApp +39 392 869 9275.",1,"walking"],
+["2026-12-29","07:45",45,"Café da manhã na Casa Felice","felice","Confirmar a hora em que começa o café.",1,"walking"],
+["2026-12-29","08:30",22,"Ir para a estação Porta Nuova","verona_pn","~10 min a pé.",0,"walking"],
+["2026-12-29","08:52",201,"Frecciarossa 8507 → Roma Termini 12:13","verona_pn","Assento 5A.",0,"walking"],
+["2026-12-29","12:20",20,"Mochilas no KiBag (Termini)","termini","€21 os dois.",0,"walking"],
+["2026-12-29","12:40",20,"Ir ao Foro Romano","foro","Metrô B até Colosseo, ou ~25 min a pé.",0,"transit"],
+["2026-12-29","13:00",105,"Foro Romano + Palatino","foro","Mesmo ingresso do Coliseu.",0,"walking"],
+["2026-12-29","15:00",75,"Coliseu (entrada 15:00)","colosseo","Ingresso nominal: levar passaporte.",0,"walking"],
+["2026-12-29","16:15",30,"Voltar a Termini e buscar as mochilas","termini","",0,"transit"],
+["2026-12-29","16:45",30,"Metrô B → Piramide","piramide","",0,"transit"],
+["2026-12-29","17:15",0,"Check-in ilPlatano (presencial)","platano","Mandar mensagem antes (contato no Booking). Taxa €36.",0,"walking"],
+["2026-12-29","19:30",0,"Jantar no Testaccio","testaccio_m","",0,"walking"],
+["2026-12-30","09:00",180,"Mercato di Testaccio + manhã livre","testaccio_m","",0,"walking"],
+["2026-12-30","12:30",45,"Metrô até Ottaviano","ottaviano","~40 min de casa.",0,"transit"],
+["2026-12-30","13:30",180,"Basílica e Praça de São Pedro","sanpietro","Quarta abre à tarde (a confirmar). Ombros e joelhos cobertos. Cúpula ~€10.",1,"walking"],
+["2026-12-30","17:00",0,"Trastevere e jantar","trastevere","",0,"walking"],
+["2026-12-31","09:30",30,"Campo de' Fiori","campo","",0,"transit"],
+["2026-12-31","10:00",40,"Piazza Navona","navona","",0,"walking"],
+["2026-12-31","10:45",40,"Panteão","pantheon","~€5.",0,"walking"],
+["2026-12-31","11:30",30,"Fontana di Trevi","trevi","",0,"walking"],
+["2026-12-31","12:00",30,"KIKO Via del Corso 145","kiko_corso","",0,"walking"],
+["2026-12-31","12:30",30,"Piazza di Spagna","spagna","",0,"walking"],
+["2026-12-31","13:00",0,"Almoço e tempo livre","spagna","",0,"walking"],
+["2026-12-31","15:00",60,"Giardino degli Aranci + buraco da fechadura","aranci","Grátis.",0,"transit"],
+["2026-12-31","17:00",60,"Mercado: comprar para o dia 1º","platano","Dia 1º fecha tudo.",0,"walking"],
+["2026-12-31","23:00",0,"Réveillon no Circo Massimo","circo","Evento de 2026 não confirmado.",1,"walking"],
+["2027-01-01","09:15",50,"Check-out e ir para Termini","termini","Deixar as chaves e fechar a porta.",0,"transit"],
+["2027-01-01","10:05",214,"Frecciarossa 9524 → Milano Rogoredo 13:39","termini","Assento 7A.",0,"walking"],
+["2027-01-01","13:39",228,"EuroCity 124 → Zürich HB 17:27","rogoredo","Assento 35. Hora de saída do EC: ver bilhete.",1,"walking"],
+["2027-01-01","17:27",152,"Tempo livre em Zurique (jantar, lanche p/ o trem)","zhb","",0,"walking"],
+["2027-01-01","19:59",0,"NightJet 409 → Berlim (chega 07:20)","zhb","Vagão 308, camas 31 e 32. Bilhete IMPRESSO.",0,"walking"],
+["2027-01-02","07:20",0,"Chegada em Berlin Hbf","berlin","Abrir o Booking: códigos do apartamento de Jena chegam hoje.",0,"walking"]
+];
+
+const T=[
+["t1","Comprar regionais Trenord: Tirano → Sondrio (26/12) e Sondrio 05:28 → Milão (27/12)","2026-12-20","Depois da troca de horário de inverno (~13/12). Reconferir horários."],
+["t2","Mensagem à Casa Felice: mochilas antes das 15h no dia 27 e hora do café","2026-12-15",""],
+["t3","Confirmar com Sondrio a saída às 05:00","2026-12-20",""],
+["t4","Verona Card 48h (data 27/12) no GetYourGuide","2026-12-26","Cancelamento grátis até 26/12."],
+["t5","Reservar Casa di Giulietta: seg 28/12, 14h","2026-12-27","No balcão do Verona Card ou em museiverona.com."],
+["t6","Reservar jantar de seg 28/12, 19h (La Vecia Mescola)","2026-12-20","WhatsApp +39 392 869 9275."],
+["t7","Corrigir nome no ingresso do Coliseu (Pires → Pies)","2026-12-22","Só de 21/12 20h a 22/12 20h (Brasília), pelo botão Editar."],
+["t8","Imprimir o bilhete do NightJet em A4","2026-12-23",""],
+["t9","Separar dinheiro: €59 (Sondrio) + €50 de taxas + CHF 7","2026-12-23",""],
+["t10","Mensagem ao anfitrião de Roma antes de chegar (contato no Booking)","2026-12-29",""]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ts=(d,t)=>{const[y,m,dd]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number);return Date.UTC(y,m-1,dd,h-1,mi)};
+const ev=E.map((e,i)=>({i,d:e[0],t:e[1],dur:e[2],title:e[3],p:e[4],note:e[5],tbc:e[6],mode:e[7],s:ts(e[0],e[1])}));
+ev.forEach((e,i)=>{const nx=ev[i+1];e.next=nx?nx.s:e.s+6*3600e3;e.end=e.dur?e.s+e.dur*6e4:Math.min(e.next,e.s+3*3600e3)});
+let sim=null,me=null,watch=null,selDay=null;
+const now=()=>sim??Date.now();
+const eu=ms=>new Date(ms+3600e3);
+const hhmm=ms=>eu(ms).toISOString().slice(11,16);
+const dkey=ms=>eu(ms).toISOString().slice(0,10);
+const dur=ms=>{ms=Math.max(0,ms);const m=Math.round(ms/6e4);if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;if(h<48)return h+"h"+(r?String(r).padStart(2,"0"):"");return Math.floor(h/24)+" dias"};
+const dist=(a,b)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const km=m=>m<1000?Math.round(m/10)*10+" m":(m/1000).toFixed(m<10000?1:0).replace(".",",")+" km";
+const walkMin=m=>Math.round(m*1.3/75);
+const route=(p,mode)=>"https://www.google.com/maps/dir/?api=1&destination="+C[p][0]+","+C[p][1]+"&travelmode="+(mode||"walking");
+const view=p=>"https://www.google.com/maps/search/?api=1&query="+C[p][0]+","+C[p][1];
+
+function state(){
+  const n=now();
+  if(n<ev[0].s)return{pre:true,next:ev[0]};
+  let cur=null,ni=ev.findIndex(e=>e.s>n);
+  const ci=(ni===-1?ev.length:ni)-1;cur=ev[ci];
+  if(ni===-1&&n>cur.s+3*3600e3)return{over:true};
+  const free=n>=cur.end&&cur.next>cur.end?{from:cur.end,to:cur.next}:null;
+  return{cur,next:ni>-1?ev[ni]:null,free};
+}
+
+const map=L.map("map",{zoomControl:true,attributionControl:true});
+// O servidor do OpenStreetMap recusa pedidos sem endereço de origem (arquivo aberto direto no computador).
+// Nesse caso usa os mapas da CARTO, que são feitos a partir dos mesmos dados.
+if(location.protocol==="file:")L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(map);
+else L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+const layer=L.layerGroup().addTo(map);let meMk=null,meAcc=null;
+function drawMap(day,curI){
+  layer.clearLayers();
+  const list=ev.filter(e=>e.d===day);const pts=[];const seen={};
+  list.forEach((e,k)=>{const c=C[e.p];pts.push(c);const key=e.p;seen[key]=(seen[key]||0)+1;
+    const icon=L.divIcon({className:"",html:'<div class="pin'+(e.i===curI?" cur":"")+'">'+(k+1)+"</div>",iconSize:[26,26],iconAnchor:[13,13]});
+    L.marker(c,{icon,zIndexOffset:e.i===curI?1000:0}).bindPopup("<b>"+esc(e.t)+" · "+esc(e.title)+"</b><br>"+esc(e.note||"")).addTo(layer)});
+  if(pts.length>1)L.polyline(pts,{color:"#c8102e",weight:3,opacity:.6,dashArray:"6 6"}).addTo(layer);
+  const b=L.latLngBounds(pts);if(me&&dkey(now())===day&&dist([me.lat,me.lng],[b.getCenter().lat,b.getCenter().lng])<15000)b.extend([me.lat,me.lng]);
+  if(pts.length)map.fitBounds(b,{padding:[30,30],maxZoom:16});else map.setView([46,10],6);
+}
+
+function render(){
+  const n=now(),s=state();
+  $("clock").textContent=hhmm(n);
+  $("today").textContent=(sim?"SIMULAÇÃO · ":"")+(DAYS[dkey(n)]||eu(n).toISOString().slice(0,10).split("-").reverse().join("/"))+" · horário da Europa";
+  const wNow=$("nowW"),wNext=$("nextW");wNow.textContent="";wNext.textContent="";
+  if(s.pre){
+    $("phase").textContent="Antes da viagem";
+    $("nowT").textContent="Faltam "+dur(s.next.s-n)+" para o pouso em Frankfurt";
+    const pend=T.filter(t=>!done[t[0]]).length;$("nowN").textContent=pend?pend+" tarefas pendentes na lista abaixo.":"Lista de tarefas completa.";
+  }else if(s.over){
+    $("phase").textContent="Fim";$("nowT").textContent="Freie Woche concluída";$("nowN").textContent="Bom programa em Berlim!";
+  }else{
+    $("phase").textContent=s.free?"Tempo livre":"Em andamento";
+    if(s.free){$("nowT").textContent="Livre por "+dur(s.free.to-n);$("nowN").textContent="Depois de: "+s.cur.title}
+    else{$("nowT").textContent=s.cur.title;$("nowN").textContent=s.cur.t+(s.cur.dur?"–"+hhmm(s.cur.end):"")+(s.cur.note?" · "+s.cur.note:"")}
+    if(me&&!s.free){const d=dist([me.lat,me.lng],C[s.cur.p]);wNow.textContent=d<250?"Vocês estão aqui.":"Vocês estão a "+km(d)+" daqui ("+(d<8000?"~"+walkMin(d)+" min a pé":"em linha reta")+")."}
+  }
+  const nx=s.next;
+  $("nextP").style.display=nx?"":"none";
+  if(nx){
+    $("nextT").textContent=nx.t+" · "+nx.title;$("nextN").textContent=(nx.note||"")+(nx.tbc?" (a confirmar)":"");
+    $("nextC").textContent=(DAYS[nx.d]&&nx.d!==dkey(n)?nx.d.slice(8)+"/"+nx.d.slice(5,7)+" · ":"")+"em "+dur(nx.s-n);
+    $("routeBtn").href=route(nx.p,nx.mode);
+    if(me){const d=dist([me.lat,me.lng],C[nx.p]),wm=walkMin(d),left=Math.round((nx.s-n)/6e4);
+      if(d<250)wNext.textContent="Vocês já estão no local.";
+      else if(d<8000)wNext.textContent="A "+km(d)+" · ~"+wm+" min a pé · "+(wm>left?"⚠ saiam já ou peguem transporte":"folga de "+dur((left-wm)*6e4));
+      else wNext.textContent="A "+km(d)+" em linha reta.";}
+  }
+  const day=selDay||(DAYS[dkey(n)]?dkey(n):Object.keys(DAYS)[0]);
+  renderDays(day);renderTL(day,s);drawMapOnce(day,s);
+}
+let lastMap="";
+function drawMapOnce(day,s){const k=day+"|"+(s.cur?s.cur.i:"")+"|"+(me?1:0);if(k!==lastMap){lastMap=k;drawMap(day,s.cur?s.cur.i:-1)}}
+function renderDays(day){
+  $("days").innerHTML=Object.entries(DAYS).map(([k,v])=>'<button class="day" role="tab" type="button" data-d="'+k+'" aria-pressed="'+(k===day)+'">'+esc(v.split(" · ")[0])+"</button>").join("");
+  $("dnote").textContent=DAYS[day]+(DNOTE[day]?" — "+DNOTE[day]:"");
+}
+function renderTL(day,s){
+  const n=now(),list=ev.filter(e=>e.d===day);
+  $("tl").innerHTML=list.length?list.map((e,k)=>{const cls=s.cur&&e.i===s.cur.i&&!s.free?"now":(e.end<=n?"past":"");
+    return '<li class="ev '+cls+'"><div class="t">'+e.t+'</div><div><b>'+(k+1)+". "+esc(e.title)+"</b>"+(e.tbc?'<span class="tag">a confirmar</span>':"")+
+    (e.note?'<div class="n">'+esc(e.note)+"</div>":"")+'<div><a class="lnk" target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota</a><a class="lnk" target="_blank" rel="noopener" href="'+view(e.p)+'">Ver no mapa</a></div></div></li>'}).join(""):'<li class="ev"><div class="t">—</div><div>'+esc(DNOTE[day]||"Sem horários neste dia.")+"</div></li>";
+}
+let done={};try{done=JSON.parse(localStorage.getItem("fw-done")||"{}")}catch(e){}
+function renderTasks(){
+  const today=dkey(now());
+  $("tasks").innerHTML=T.map(t=>{const late=!done[t[0]]&&t[2]<today;return '<label class="task'+(done[t[0]]?" done":"")+'"><input type="checkbox" data-t="'+t[0]+'"'+(done[t[0]]?" checked":"")+'><span><b>'+esc(t[1])+'</b><br><span class="due'+(late?" late":"")+'">até '+t[2].slice(8)+"/"+t[2].slice(5,7)+(late?" · atrasado":"")+"</span>"+(t[3]?" · "+esc(t[3]):"")+"</span></label>"}).join("");
+}
+$("tasks").addEventListener("change",e=>{const id=e.target.dataset.t;if(!id)return;done[id]=e.target.checked;try{localStorage.setItem("fw-done",JSON.stringify(done))}catch(x){}renderTasks();render()});
+$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;selDay=b.dataset.d;lastMap="";render()});
+$("simGo").addEventListener("click",()=>{const v=$("simIn").value;if(!v)return;const[d,t]=v.split("T");sim=ts(d,t);selDay=null;lastMap="";render();renderTasks();window.scrollTo({top:0,behavior:"smooth"})});
+$("simOff").addEventListener("click",()=>{sim=null;selDay=null;lastMap="";render();renderTasks()});
+$("meBtn").addEventListener("click",()=>{if(me)map.setView([me.lat,me.lng],16);else $("gpsS").textContent="Ligue o GPS primeiro."});
+$("gpsBtn").addEventListener("click",()=>{
+  if(!("geolocation" in navigator)){$("gpsS").textContent="Este navegador não tem GPS.";return}
+  if(!window.isSecureContext){$("gpsS").textContent="O GPS só funciona com o app aberto por um endereço https.";return}
+  if(watch!==null)return;
+  $("gpsS").textContent="Procurando sua posição…";
+  watch=navigator.geolocation.watchPosition(p=>{
+    me={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};
+    $("gpsS").textContent="GPS ligado · precisão ~"+Math.round(me.acc)+" m";$("gpsBtn").textContent="GPS ligado";
+    if(!meMk){meMk=L.marker([me.lat,me.lng],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:2000}).addTo(map);meAcc=L.circle([me.lat,me.lng],{radius:me.acc,weight:1,color:"#1a73e8",fillOpacity:.08}).addTo(map)}
+    else{meMk.setLatLng([me.lat,me.lng]);meAcc.setLatLng([me.lat,me.lng]).setRadius(me.acc)}
+    render();
+  },err=>{$("gpsS").textContent=err.code===1?"Permissão de localização negada. Libere nas configurações do navegador.":"Não foi possível obter a posição ("+err.message+").";watch=null},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+});
+render();renderTasks();
+setInterval(()=>{if(sim===null)render()},20000);
+}
+</script>
+</body>
+</html>

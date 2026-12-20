@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Freie Woche">
 <title>Freie Woche</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap">
@@ -14,32 +20,49 @@
    IDEA: painel de partidas de estação italiana / bilhete de trem
    PICTURE: faixa vermelha com AGORA/PRÓXIMO + mapa com ponto azul
    COLOUR and TYPE: vermelho Frecciarossa, branco, tinta escura, amarelo sinalização; Barlow Condensed + Barlow
-   LAYOUT: coluna única para celular; faixa, mapa, linha do tempo, tarefas */
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#111214);--card:light-dark(#fff,#1b1d21);--ink:light-dark(#17181b,#eeeeec);--mute:light-dark(#6b6d72,#a1a3a8);--line:light-dark(#e3e1dc,#2c2f35);--red:#c8102e;--red2:#9e0c23;--yel:#ffcc00;--ok:#1f7a4d;--warn:#b45309}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,.big,.t{font-family:"Barlow Condensed",Barlow,sans-serif}
-.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 16px}
-.row{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
-.clock{font:700 44px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
-.sub{opacity:.85;font-size:14px}
-.panel{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px;margin-top:12px}
-.lab{font-size:13px;opacity:.85}
+   LAYOUT: app de celular: barra vermelha no topo, conteúdo rolando no meio, abas fixas embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#111214);--card:light-dark(#fff,#1b1d21);--ink:light-dark(#17181b,#eeeeec);--mute:light-dark(#6b6d72,#a1a3a8);--line:light-dark(#e3e1dc,#2c2f35);--red:#c8102e;--red2:#9e0c23;--yel:#ffcc00;--ok:#1f7a4d;--warn:#b45309;--tabh:60px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big,.t,.clock{font-family:"Barlow Condensed",Barlow,sans-serif}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.top{flex:none;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clock{font-weight:700;font-size:34px;line-height:1;letter-spacing:.5px}
+.sub{opacity:.88;font-size:14px}
+.pill{background:rgba(0,0,0,.22);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.sim{background:var(--yel);color:#17181b}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.view[hidden]{display:none!important}
+#v-mapa{height:100%;display:flex;flex-direction:column}
+.hero{background:var(--red);color:#fff;padding:4px 16px 16px}
+.panel{background:rgba(0,0,0,.18);border-radius:14px;padding:12px 14px;margin-top:10px}
+.lab{font-size:13px;opacity:.85;letter-spacing:.3px}
 .big{font-size:28px;font-weight:700;line-height:1.1;margin:2px 0}
 .cd{display:inline-block;background:var(--yel);color:#17181b;font:700 18px/1 "Barlow Condensed";padding:5px 8px;border-radius:6px;margin-top:6px}
 .where{margin-top:8px;font-size:15px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{appearance:none;border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:600 15px Barlow,sans-serif;background:#fff;color:var(--red2);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn{appearance:none;border:0;border-radius:10px;padding:11px 14px;min-height:44px;font:600 15px Barlow,sans-serif;background:#fff;color:var(--red2);text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
 .btn.dark{background:var(--ink);color:var(--bg)}
-#map{height:42vh;min-height:280px;border-bottom:1px solid var(--line)}
-.sec{padding:18px 16px}
-h2{font-size:24px;margin:0 0 10px}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.btn.red{background:var(--red);color:#fff}
+.gps{font-size:14px;margin-top:8px;opacity:.9}
+.sec{padding:16px}
+h2{font-size:24px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:4px}
+.up{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;font:inherit;text-align:left}
+.up:last-child{border-bottom:0}
+.up .t{font-size:20px;font-weight:700}
+.up .chev{color:var(--mute);font-size:20px}
+.alert{display:flex;gap:10px;align-items:center;background:light-dark(#fdecc8,#3a2d0c);color:light-dark(#7a3b06,#ffd58a);border-radius:12px;padding:12px 14px;margin-top:12px;border:0;width:100%;font:600 15px Barlow;text-align:left;cursor:pointer}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
 .day{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:600 15px Barlow;cursor:pointer}
 .day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dnote{color:var(--mute);font-size:14px;margin:8px 0 4px}
-ol.tl{list-style:none;margin:8px 0 0;padding:0}
+.dayhead{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 4px;border-bottom:1px solid var(--line)}
+.dnote{color:var(--mute);font-size:14px;margin:4px 0 6px}
+ol.tl{list-style:none;margin:0;padding:0 16px}
 .ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ev .t{font-size:22px;font-weight:700;white-space:nowrap}
 .ev.past{opacity:.45}
@@ -47,49 +70,106 @@ ol.tl{list-style:none;margin:8px 0 0;padding:0}
 .ev b{font-weight:600}
 .ev .n{color:var(--mute);font-size:14px}
 .tag{display:inline-block;font-size:12px;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:2px;background:light-dark(#fdecc8,#3a2d0c);color:var(--warn)}
-.k{font-size:12px;color:var(--mute)}
-.lnk{font-size:14px;color:var(--red);font-weight:600;text-decoration:none;margin-right:12px}
-.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.lnks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.lnk{font:600 14px Barlow;color:var(--red);background:light-dark(#fbe7ea,#3a1218);border:0;border-radius:8px;padding:8px 12px;min-height:38px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+#mapdays{padding:8px 12px 4px;background:var(--bg);flex:none}
+#map{flex:1;min-height:200px}
+.mapmsg{padding:24px 16px;color:var(--mute)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
 .task input{width:24px;height:24px;margin-top:2px;accent-color:var(--red);flex:none}
 .task.done span{text-decoration:line-through;color:var(--mute)}
 .due{font-size:13px;color:var(--mute)}.due.late{color:var(--red);font-weight:600}
 .sim{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sim input{font:16px Barlow;padding:9px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.foot{color:var(--mute);font-size:13px;padding:0 16px 28px}
-.gps{font-size:14px;margin-top:8px}
+.foot{color:var(--mute);font-size:14px}
+.how{margin:6px 0 0;padding-left:20px;color:var(--ink)}
+.how li{margin:4px 0}
 .me{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35)}
 .pin{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px Barlow;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.cur{background:#17181b;color:var(--yel)}
-@media(prefers-reduced-motion:no-preference){.cd{transition:transform .2s}.ev.now{animation:pulse 2.4s ease-in-out 2}}
+.leaflet-popup-content a{color:var(--red);font-weight:600}
+nav.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{appearance:none;border:0;background:none;color:var(--mute);height:var(--tabh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px Barlow;cursor:pointer;position:relative}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--red)}
+.tab[aria-selected=true]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+.badge{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;font:700 11px/18px Barlow;min-width:18px;height:18px;border-radius:9px;padding:0 5px;text-align:center}
+.badge[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.ev.now{animation:pulse 2.4s ease-in-out 2}}
 @keyframes pulse{50%{background:light-dark(#ffe9a3,#3a3214)}}
+@media(min-width:700px){main>.view:not(#v-mapa){max-width:640px;margin:0 auto}}
 </style>
 </head>
 <body>
+<div class="app">
 <header class="top">
-  <div class="row"><div><div class="sub" id="today">Horário da Europa</div><div class="clock" id="clock">--:--</div></div>
-  <div class="sub" id="phase"></div></div>
-  <div class="panel" id="nowP"><div class="lab">AGORA · onde deveríamos estar</div><div class="big" id="nowT">Carregando…</div><div class="sub" id="nowN"></div><div class="where" id="nowW"></div></div>
-  <div class="panel" id="nextP"><div class="lab">PRÓXIMO PASSO</div><div class="big" id="nextT"></div><div class="sub" id="nextN"></div><span class="cd" id="nextC"></span><div class="where" id="nextW"></div>
-    <div class="btns"><a class="btn" id="routeBtn" target="_blank" rel="noopener">Rota até lá</a><button class="btn ghost" id="gpsBtn" type="button">Ligar GPS</button><button class="btn ghost" id="meBtn" type="button">Centralizar em mim</button></div>
-    <div class="gps" id="gpsS">GPS desligado. Toque em "Ligar GPS" para ver onde vocês estão.</div></div>
+  <div><div class="sub" id="today">Horário da Europa</div><div class="clock" id="clock">--:--</div></div>
+  <div class="pill" id="phase"></div>
 </header>
-<div id="map" aria-label="Mapa do dia"></div>
-<section class="sec">
-  <h2>Programação</h2>
-  <div class="days" id="days" role="tablist"></div>
-  <div class="dnote" id="dnote"></div>
+
+<main id="main">
+<section class="view" id="v-agora" aria-label="Agora">
+  <div class="hero">
+    <div class="panel" id="nowP"><div class="lab">AGORA · onde deveríamos estar</div><div class="big" id="nowT">Carregando…</div><div class="sub" id="nowN"></div><div class="where" id="nowW"></div></div>
+    <div class="panel" id="nextP"><div class="lab">PRÓXIMO PASSO</div><div class="big" id="nextT"></div><div class="sub" id="nextN"></div><span class="cd" id="nextC"></span><div class="where" id="nextW"></div>
+      <div class="btns"><a class="btn" id="routeBtn" target="_blank" rel="noopener">Rota até lá</a><button class="btn ghost" id="gpsBtn" type="button">Ligar GPS</button><button class="btn ghost" id="meBtn" type="button">Ver no mapa</button></div>
+      <div class="gps" id="gpsS">GPS desligado. Toque em "Ligar GPS" para ver onde vocês estão.</div></div>
+  </div>
+  <div class="sec">
+    <button class="alert" id="taskAlert" type="button" hidden></button>
+    <h2 id="upH" style="margin-top:8px">Depois</h2>
+    <div class="card" id="upcoming"></div>
+  </div>
+</section>
+
+<section class="view" id="v-roteiro" aria-label="Roteiro" hidden>
+  <div class="dayhead"><div class="days" id="days" role="tablist"></div><div class="dnote" id="dnote"></div></div>
   <ol class="tl" id="tl"></ol>
+  <div style="height:16px"></div>
 </section>
-<section class="sec">
-  <h2>Precisamos fazer</h2>
-  <div id="tasks"></div>
+
+<section class="view" id="v-mapa" aria-label="Mapa" hidden>
+  <div id="mapdays"><div class="days" id="mdays"></div></div>
+  <div id="map" aria-label="Mapa do dia"></div>
 </section>
-<section class="sec">
-  <h2>Testar outro horário</h2>
-  <div class="sim"><input type="datetime-local" id="simIn" min="2026-12-24T00:00" max="2027-01-02T23:59"><button class="btn dark" id="simGo" type="button">Simular</button><button class="btn dark" id="simOff" type="button">Voltar ao agora</button></div>
-  <p class="dnote">Horário da Europa (Alemanha, Suíça e Itália, UTC+1). Serve para ver como o app se comporta em qualquer momento da viagem.</p>
+
+<section class="view" id="v-tarefas" aria-label="Tarefas" hidden>
+  <div class="sec"><h2>Precisamos fazer</h2><div class="card" id="tasks"></div></div>
 </section>
-<p class="foot">Itens marcados "a confirmar" não foram verificados em fonte oficial. Distâncias são em linha reta; tempo a pé estimado em 4,5 km/h × 1,3. Bilhetes e códigos: nos PDFs e apps.</p>
+
+<section class="view" id="v-mais" aria-label="Mais" hidden>
+  <div class="sec">
+    <h2>Instalar no celular</h2>
+    <div class="card" style="padding:12px 14px">
+      <button class="btn red" id="installBtn" type="button" hidden>Instalar o app</button>
+      <p class="foot" id="installOk" hidden style="margin:0">O app já está instalado neste celular.</p>
+      <div id="installHow">
+        <b>Android (Chrome)</b>
+        <ol class="how"><li>Abrir este site no Chrome.</li><li>Menu ⋮ → "Instalar app" ou "Adicionar à tela inicial".</li></ol>
+        <b>iPhone (Safari)</b>
+        <ol class="how"><li>Abrir este site no Safari.</li><li>Botão Compartilhar → "Adicionar à Tela de Início".</li></ol>
+      </div>
+      <p class="foot" style="margin:10px 0 0">Depois de aberto uma vez com internet, o roteiro, os horários e as tarefas funcionam sem sinal. O mapa mostra sem internet só as áreas já vistas; as rotas do Google Maps precisam de internet. As tarefas marcadas ficam salvas só no aparelho (no iPhone, o app instalado e o Safari guardam separado).</p>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>Testar outro horário</h2>
+    <div class="sim"><input type="datetime-local" id="simIn" min="2026-12-24T00:00" max="2027-01-02T23:59"><button class="btn dark" id="simGo" type="button">Simular</button><button class="btn dark" id="simOff" type="button">Voltar ao agora</button></div>
+    <p class="dnote">Horário da Europa (Alemanha, Suíça e Itália, UTC+1). Serve para ver como o app se comporta em qualquer momento da viagem.</p>
+  </div>
+  <div class="sec"><p class="foot">Itens marcados "a confirmar" não foram verificados em fonte oficial. Distâncias são em linha reta; tempo a pé estimado em 4,5 km/h × 1,3. Bilhetes e códigos: nos PDFs e apps.</p></div>
+</section>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Seções">
+  <button class="tab" role="tab" data-v="agora" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Agora</button>
+  <button class="tab" role="tab" data-v="roteiro" type="button"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Roteiro</button>
+  <button class="tab" role="tab" data-v="mapa" type="button"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
+  <button class="tab" role="tab" data-v="tarefas" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>Tarefas<span class="badge" id="badge" hidden></span></button>
+  <button class="tab" role="tab" data-v="mais" type="button"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button>
+</nav>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -211,7 +291,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ts=(d,t)=>{const[y,m,dd]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number);return Date.UTC(y,m-1,dd,h-1,mi)};
 const ev=E.map((e,i)=>({i,d:e[0],t:e[1],dur:e[2],title:e[3],p:e[4],note:e[5],tbc:e[6],mode:e[7],s:ts(e[0],e[1])}));
 ev.forEach((e,i)=>{const nx=ev[i+1];e.next=nx?nx.s:e.s+6*3600e3;e.end=e.dur?e.s+e.dur*6e4:Math.min(e.next,e.s+3*3600e3)});
-let sim=null,me=null,watch=null,selDay=null;
+let sim=null,me=null,watch=null,selDay=null,view="agora";
 const now=()=>sim??Date.now();
 const eu=ms=>new Date(ms+3600e3);
 const hhmm=ms=>eu(ms).toISOString().slice(11,16);
@@ -221,7 +301,8 @@ const dist=(a,b)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a
 const km=m=>m<1000?Math.round(m/10)*10+" m":(m/1000).toFixed(m<10000?1:0).replace(".",",")+" km";
 const walkMin=m=>Math.round(m*1.3/75);
 const route=(p,mode)=>"https://www.google.com/maps/dir/?api=1&destination="+C[p][0]+","+C[p][1]+"&travelmode="+(mode||"walking");
-const view=p=>"https://www.google.com/maps/search/?api=1&query="+C[p][0]+","+C[p][1];
+const view_=p=>"https://www.google.com/maps/search/?api=1&query="+C[p][0]+","+C[p][1];
+const ddmm=d=>d.slice(8)+"/"+d.slice(5,7);
 
 function state(){
   const n=now();
@@ -232,77 +313,138 @@ function state(){
   const free=n>=cur.end&&cur.next>cur.end?{from:cur.end,to:cur.next}:null;
   return{cur,next:ni>-1?ev[ni]:null,free};
 }
+const curDay=()=>{const n=now();return DAYS[dkey(n)]?dkey(n):(n<ev[0].s?ev[0].d:Object.keys(DAYS).at(-1))};
+const shownDay=()=>selDay||curDay();
 
-const map=L.map("map",{zoomControl:true,attributionControl:true});
-// O servidor do OpenStreetMap recusa pedidos sem endereço de origem (arquivo aberto direto no computador).
-// Nesse caso usa os mapas da CARTO, que são feitos a partir dos mesmos dados.
-if(location.protocol==="file:")L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(map);
-else L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-const layer=L.layerGroup().addTo(map);let meMk=null,meAcc=null;
+/* ---------- Mapa (criado só quando a aba Mapa abre; sem internet o resto do app continua funcionando) ---------- */
+let map=null,layer=null,meMk=null,meAcc=null,markers={},lastMap="",pendingPopup=null;
+function initMap(){
+  if(map)return true;
+  if(typeof L==="undefined"){$("map").innerHTML='<p class="mapmsg">O mapa precisa de internet para carregar da primeira vez. O roteiro e os botões de rota continuam funcionando.</p>';return false}
+  map=L.map("map",{zoomControl:true,attributionControl:true});
+  // O servidor do OpenStreetMap recusa pedidos sem endereço de origem (arquivo aberto direto no computador).
+  // Nesse caso usa os mapas da CARTO, que são feitos a partir dos mesmos dados.
+  if(location.protocol==="file:")L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(map);
+  else L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+  if(me)placeMe();
+  return true;
+}
 function drawMap(day,curI){
-  layer.clearLayers();
-  const list=ev.filter(e=>e.d===day);const pts=[];const seen={};
-  list.forEach((e,k)=>{const c=C[e.p];pts.push(c);const key=e.p;seen[key]=(seen[key]||0)+1;
+  layer.clearLayers();markers={};
+  const list=ev.filter(e=>e.d===day);const pts=[];
+  list.forEach((e,k)=>{const c=C[e.p];pts.push(c);
     const icon=L.divIcon({className:"",html:'<div class="pin'+(e.i===curI?" cur":"")+'">'+(k+1)+"</div>",iconSize:[26,26],iconAnchor:[13,13]});
-    L.marker(c,{icon,zIndexOffset:e.i===curI?1000:0}).bindPopup("<b>"+esc(e.t)+" · "+esc(e.title)+"</b><br>"+esc(e.note||"")).addTo(layer)});
+    markers[e.i]=L.marker(c,{icon,zIndexOffset:e.i===curI?1000:0}).bindPopup("<b>"+esc(e.t)+" · "+esc(e.title)+"</b><br>"+esc(e.note||"")+'<br><a target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota no Google Maps</a>').addTo(layer)});
   if(pts.length>1)L.polyline(pts,{color:"#c8102e",weight:3,opacity:.6,dashArray:"6 6"}).addTo(layer);
   const b=L.latLngBounds(pts);if(me&&dkey(now())===day&&dist([me.lat,me.lng],[b.getCenter().lat,b.getCenter().lng])<15000)b.extend([me.lat,me.lng]);
   if(pts.length)map.fitBounds(b,{padding:[30,30],maxZoom:16});else map.setView([46,10],6);
 }
+function refreshMap(force){
+  if(view!=="mapa"||!initMap())return;
+  map.invalidateSize();
+  const s=state(),day=shownDay(),k=day+"|"+(s.cur?s.cur.i:"")+"|"+(me?1:0);
+  if(force||k!==lastMap){lastMap=k;drawMap(day,s.cur?s.cur.i:-1)}
+  if(pendingPopup!==null&&markers[pendingPopup]){const m=markers[pendingPopup];map.setView(m.getLatLng(),16);m.openPopup()}
+  else if(pendingPopup==="me"&&me)map.setView([me.lat,me.lng],16);
+  pendingPopup=null;
+}
+function placeMe(){
+  if(!map||!me)return;
+  if(!meMk){meMk=L.marker([me.lat,me.lng],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:2000}).addTo(map);meAcc=L.circle([me.lat,me.lng],{radius:me.acc,weight:1,color:"#1a73e8",fillOpacity:.08}).addTo(map)}
+  else{meMk.setLatLng([me.lat,me.lng]);meAcc.setLatLng([me.lat,me.lng]).setRadius(me.acc)}
+}
 
+/* ---------- Abas ---------- */
+const VIEWS=["agora","roteiro","mapa","tarefas","mais"];
+function show(v,push){
+  if(!VIEWS.includes(v))v="agora";
+  view=v;
+  VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  if(push&&location.hash!=="#"+v)history.pushState(null,"","#"+v);
+  $("main").scrollTop=0;
+  if(v==="roteiro")scrollToNow();
+  refreshMap(true);
+}
+function scrollToNow(){const el=document.querySelector("#tl .ev.now")||document.querySelector("#tl .ev:not(.past)");if(el)el.scrollIntoView({block:"center"})}
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.v,true)});
+addEventListener("popstate",()=>show(location.hash.slice(1),false));
+
+/* ---------- Telas ---------- */
 function render(){
   const n=now(),s=state();
   $("clock").textContent=hhmm(n);
-  $("today").textContent=(sim?"SIMULAÇÃO · ":"")+(DAYS[dkey(n)]||eu(n).toISOString().slice(0,10).split("-").reverse().join("/"))+" · horário da Europa";
+  $("today").textContent=(DAYS[dkey(n)]||eu(n).toISOString().slice(0,10).split("-").reverse().join("/"))+" · horário da Europa";
   const wNow=$("nowW"),wNext=$("nextW");wNow.textContent="";wNext.textContent="";
+  let phase;
   if(s.pre){
-    $("phase").textContent="Antes da viagem";
+    phase="Antes da viagem";
     $("nowT").textContent="Faltam "+dur(s.next.s-n)+" para o pouso em Frankfurt";
-    const pend=T.filter(t=>!done[t[0]]).length;$("nowN").textContent=pend?pend+" tarefas pendentes na lista abaixo.":"Lista de tarefas completa.";
+    $("nowN").textContent="Horário da Europa = Brasília + 4h.";
   }else if(s.over){
-    $("phase").textContent="Fim";$("nowT").textContent="Freie Woche concluída";$("nowN").textContent="Bom programa em Berlim!";
+    phase="Fim";$("nowT").textContent="Freie Woche concluída";$("nowN").textContent="Bom programa em Berlim!";
   }else{
-    $("phase").textContent=s.free?"Tempo livre":"Em andamento";
+    phase=s.free?"Tempo livre":"Em andamento";
     if(s.free){$("nowT").textContent="Livre por "+dur(s.free.to-n);$("nowN").textContent="Depois de: "+s.cur.title}
     else{$("nowT").textContent=s.cur.title;$("nowN").textContent=s.cur.t+(s.cur.dur?"–"+hhmm(s.cur.end):"")+(s.cur.note?" · "+s.cur.note:"")}
     if(me&&!s.free){const d=dist([me.lat,me.lng],C[s.cur.p]);wNow.textContent=d<250?"Vocês estão aqui.":"Vocês estão a "+km(d)+" daqui ("+(d<8000?"~"+walkMin(d)+" min a pé":"em linha reta")+")."}
   }
+  $("phase").textContent=sim?"SIMULAÇÃO":phase;$("phase").classList.toggle("sim",!!sim);
   const nx=s.next;
   $("nextP").style.display=nx?"":"none";
   if(nx){
     $("nextT").textContent=nx.t+" · "+nx.title;$("nextN").textContent=(nx.note||"")+(nx.tbc?" (a confirmar)":"");
-    $("nextC").textContent=(DAYS[nx.d]&&nx.d!==dkey(n)?nx.d.slice(8)+"/"+nx.d.slice(5,7)+" · ":"")+"em "+dur(nx.s-n);
+    $("nextC").textContent=(nx.d!==dkey(n)?ddmm(nx.d)+" · ":"")+"em "+dur(nx.s-n);
     $("routeBtn").href=route(nx.p,nx.mode);
     if(me){const d=dist([me.lat,me.lng],C[nx.p]),wm=walkMin(d),left=Math.round((nx.s-n)/6e4);
       if(d<250)wNext.textContent="Vocês já estão no local.";
       else if(d<8000)wNext.textContent="A "+km(d)+" · ~"+wm+" min a pé · "+(wm>left?"⚠ saiam já ou peguem transporte":"folga de "+dur((left-wm)*6e4));
       else wNext.textContent="A "+km(d)+" em linha reta.";}
   }
-  const day=selDay||(DAYS[dkey(n)]?dkey(n):Object.keys(DAYS)[0]);
-  renderDays(day);renderTL(day,s);drawMapOnce(day,s);
+  renderUpcoming(s);
+  const day=shownDay();
+  renderDays(day);renderTL(day,s);renderTaskInfo();
+  refreshMap(false);
 }
-let lastMap="";
-function drawMapOnce(day,s){const k=day+"|"+(s.cur?s.cur.i:"")+"|"+(me?1:0);if(k!==lastMap){lastMap=k;drawMap(day,s.cur?s.cur.i:-1)}}
+function renderUpcoming(s){
+  const start=s.next?s.next.i+1:ev.length,list=ev.slice(start,start+4);
+  $("upH").hidden=!list.length;$("upcoming").hidden=!list.length;
+  $("upcoming").innerHTML=list.map(e=>'<button class="up" type="button" data-d="'+e.d+'"><span class="t">'+e.t+'</span><span><b>'+esc(e.title)+'</b>'+(e.tbc?'<span class="tag">a confirmar</span>':"")+(e.d!==dkey(now())?'<br><span class="dnote">'+esc(DAYS[e.d].split(" · ")[0])+"</span>":"")+'</span><span class="chev">›</span></button>').join("");
+}
+$("upcoming").addEventListener("click",e=>{const b=e.target.closest(".up");if(!b)return;selDay=b.dataset.d;render();show("roteiro",true)});
+let lastDays="";
 function renderDays(day){
-  $("days").innerHTML=Object.entries(DAYS).map(([k,v])=>'<button class="day" role="tab" type="button" data-d="'+k+'" aria-pressed="'+(k===day)+'">'+esc(v.split(" · ")[0])+"</button>").join("");
+  const html=Object.entries(DAYS).map(([k,v])=>'<button class="day" role="tab" type="button" data-d="'+k+'" aria-pressed="'+(k===day)+'">'+esc(v.split(" · ")[0])+"</button>").join("");
+  if(html!==lastDays){lastDays=html;["days","mdays"].forEach(id=>{const el=$(id);el.innerHTML=html;const b=el.querySelector('[aria-pressed="true"]');if(b)el.scrollLeft=b.offsetLeft-el.clientWidth/2+b.offsetWidth/2})}
   $("dnote").textContent=DAYS[day]+(DNOTE[day]?" — "+DNOTE[day]:"");
 }
 function renderTL(day,s){
   const n=now(),list=ev.filter(e=>e.d===day);
   $("tl").innerHTML=list.length?list.map((e,k)=>{const cls=s.cur&&e.i===s.cur.i&&!s.free?"now":(e.end<=n?"past":"");
     return '<li class="ev '+cls+'"><div class="t">'+e.t+'</div><div><b>'+(k+1)+". "+esc(e.title)+"</b>"+(e.tbc?'<span class="tag">a confirmar</span>':"")+
-    (e.note?'<div class="n">'+esc(e.note)+"</div>":"")+'<div><a class="lnk" target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota</a><a class="lnk" target="_blank" rel="noopener" href="'+view(e.p)+'">Ver no mapa</a></div></div></li>'}).join(""):'<li class="ev"><div class="t">—</div><div>'+esc(DNOTE[day]||"Sem horários neste dia.")+"</div></li>";
+    (e.note?'<div class="n">'+esc(e.note)+"</div>":"")+'<div class="lnks"><a class="lnk" target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota</a><button class="lnk" type="button" data-i="'+e.i+'">No mapa</button><a class="lnk" target="_blank" rel="noopener" href="'+view_(e.p)+'">Google Maps</a></div></div></li>'}).join(""):'<li class="ev"><div class="t">—</div><div>'+esc(DNOTE[day]||"Sem horários neste dia.")+"</div></li>";
 }
+$("tl").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=ev[+b.dataset.i];selDay=x.d;pendingPopup=x.i;lastMap="";show("mapa",true)});
+function pickDay(e){const b=e.target.closest(".day");if(!b)return;selDay=b.dataset.d;lastMap="";render();if(view==="roteiro")$("main").scrollTop=0}
+$("days").addEventListener("click",pickDay);$("mdays").addEventListener("click",pickDay);
+
 let done={};try{done=JSON.parse(localStorage.getItem("fw-done")||"{}")}catch(e){}
 function renderTasks(){
   const today=dkey(now());
-  $("tasks").innerHTML=T.map(t=>{const late=!done[t[0]]&&t[2]<today;return '<label class="task'+(done[t[0]]?" done":"")+'"><input type="checkbox" data-t="'+t[0]+'"'+(done[t[0]]?" checked":"")+'><span><b>'+esc(t[1])+'</b><br><span class="due'+(late?" late":"")+'">até '+t[2].slice(8)+"/"+t[2].slice(5,7)+(late?" · atrasado":"")+"</span>"+(t[3]?" · "+esc(t[3]):"")+"</span></label>"}).join("");
+  $("tasks").innerHTML=T.map(t=>{const late=!done[t[0]]&&t[2]<today;return '<label class="task'+(done[t[0]]?" done":"")+'"><input type="checkbox" data-t="'+t[0]+'"'+(done[t[0]]?" checked":"")+'><span><b>'+esc(t[1])+'</b><br><span class="due'+(late?" late":"")+'">até '+ddmm(t[2])+(late?" · atrasado":"")+"</span>"+(t[3]?" · "+esc(t[3]):"")+"</span></label>"}).join("");
 }
+function renderTaskInfo(){
+  const today=dkey(now()),pend=T.filter(t=>!done[t[0]]),late=pend.filter(t=>t[2]<today).length;
+  $("badge").hidden=!pend.length;$("badge").textContent=pend.length;
+  const a=$("taskAlert");a.hidden=!pend.length;
+  a.textContent=pend.length?(late?late+" tarefa"+(late>1?"s":"")+" atrasada"+(late>1?"s":"")+" · ":"")+pend.length+" pendente"+(pend.length>1?"s":"")+" › ver tarefas":"";
+}
+$("taskAlert").addEventListener("click",()=>show("tarefas",true));
 $("tasks").addEventListener("change",e=>{const id=e.target.dataset.t;if(!id)return;done[id]=e.target.checked;try{localStorage.setItem("fw-done",JSON.stringify(done))}catch(x){}renderTasks();render()});
-$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;selDay=b.dataset.d;lastMap="";render()});
-$("simGo").addEventListener("click",()=>{const v=$("simIn").value;if(!v)return;const[d,t]=v.split("T");sim=ts(d,t);selDay=null;lastMap="";render();renderTasks();window.scrollTo({top:0,behavior:"smooth"})});
-$("simOff").addEventListener("click",()=>{sim=null;selDay=null;lastMap="";render();renderTasks()});
-$("meBtn").addEventListener("click",()=>{if(me)map.setView([me.lat,me.lng],16);else $("gpsS").textContent="Ligue o GPS primeiro."});
+$("simGo").addEventListener("click",()=>{const v=$("simIn").value;if(!v)return;const[d,t]=v.split("T");sim=ts(d,t);selDay=null;lastMap="";render();renderTasks();show("agora",true)});
+$("simOff").addEventListener("click",()=>{sim=null;selDay=null;lastMap="";render();renderTasks();show("agora",true)});
+$("meBtn").addEventListener("click",()=>{selDay=null;lastMap="";pendingPopup=me?"me":(state().next?state().next.i:null);render();show("mapa",true)});
 $("gpsBtn").addEventListener("click",()=>{
   if(!("geolocation" in navigator)){$("gpsS").textContent="Este navegador não tem GPS.";return}
   if(!window.isSecureContext){$("gpsS").textContent="O GPS só funciona com o app aberto por um endereço https.";return}
@@ -311,13 +453,23 @@ $("gpsBtn").addEventListener("click",()=>{
   watch=navigator.geolocation.watchPosition(p=>{
     me={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};
     $("gpsS").textContent="GPS ligado · precisão ~"+Math.round(me.acc)+" m";$("gpsBtn").textContent="GPS ligado";
-    if(!meMk){meMk=L.marker([me.lat,me.lng],{icon:L.divIcon({className:"",html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:2000}).addTo(map);meAcc=L.circle([me.lat,me.lng],{radius:me.acc,weight:1,color:"#1a73e8",fillOpacity:.08}).addTo(map)}
-    else{meMk.setLatLng([me.lat,me.lng]);meAcc.setLatLng([me.lat,me.lng]).setRadius(me.acc)}
-    render();
+    placeMe();render();
   },err=>{$("gpsS").textContent=err.code===1?"Permissão de localização negada. Libere nas configurações do navegador.":"Não foi possível obter a posição ("+err.message+").";watch=null},{enableHighAccuracy:true,maximumAge:15000,timeout:20000});
 });
+
+/* ---------- Instalação e uso sem internet ---------- */
+let deferred=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(standalone()){$("installOk").hidden=false;$("installHow").hidden=true}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false});
+$("installBtn").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true});
+addEventListener("appinstalled",()=>{$("installBtn").hidden=true;$("installOk").hidden=false;$("installHow").hidden=true});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
 render();renderTasks();
+show(location.hash.slice(1),false);
 setInterval(()=>{if(sim===null)render()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sim===null)render()});
 }
 </script>
 </body>

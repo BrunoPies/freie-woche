@@ -501,7 +501,7 @@ function renderChat(extra){
   if(!chatH.length&&!extra){
     h='<div class="msg m">Oi! Pergunte qualquer coisa sobre o roteiro: horários, trens, assentos, endereços, quanto tempo falta, o que fazer se atrasar.</div>'+
       '<div class="sugs">'+SUGS.map(s=>'<button class="sug" type="button">'+esc(s)+"</button>").join("")+"</div>"+
-      '<p class="chatinfo">Respostas do Gemini (Google), só com base no roteiro do app. Pode errar: confira horários no bilhete. No plano grátis o Google usa as perguntas para melhorar os produtos dele, então não escreva nada pessoal.</p>';
+      '<p class="chatinfo">Respostas do Gemini (Google), com base no roteiro do app e num guia conferido em sites oficiais (20/12/2026). O que vier marcado ⚠ é informação geral, não verificada. Pode errar: confira horários no bilhete. No plano grátis o Google usa as perguntas para melhorar os produtos dele, então não escreva nada pessoal.</p>';
   }else if(chatH.length&&!extra){h+='<button class="sug" id="chatClr" type="button" style="align-self:center">Limpar conversa</button>'}
   c.innerHTML=h;c.scrollTop=c.scrollHeight;
   const off=!ASSIST_URL;$("askI").disabled=off;$("askB").disabled=off||asking;
@@ -510,7 +510,7 @@ function renderChat(extra){
 async function askA(q){
   q=q.trim();if(!q||asking||!ASSIST_URL)return;
   if(!navigator.onLine){chatH.push({r:"u",t:q},{r:"m",t:"Sem internet agora. O roteiro e as abas continuam funcionando; o assistente precisa de sinal.",e:1});saveChat();renderChat();return}
-  const hist=chatH.filter(m=>!m.e).slice(-6).map(m=>({r:m.r,t:m.t}));
+  const hist=chatH.filter(m=>!m.e).slice(-12).map(m=>({r:m.r,t:m.t}));
   chatH.push({r:"u",t:q});asking=true;renderChat('<div class="msg m wait">Pensando…</div>');
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
   try{

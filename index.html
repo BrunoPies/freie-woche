@@ -174,7 +174,7 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:v
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
-const C={"fra":[50.052767,8.5684702],"fra_t1":[50.0515035,8.5722696],"basel":[47.547623,7.589642],"zhb":[47.378101,8.539364],"fassbind":[47.38942,8.522042],"chur":[46.853556,9.529646],"samedan":[46.533812,9.873256],"pontresina":[46.490696,9.896398],"tirano":[46.215738,10.166609],"tirano_fs":[46.215446,10.167223],"atm_tirano":[46.215878,10.170864],"sondrio_st":[46.167199,9.872904],"stelvio":[46.170381,9.895008],"milano_c":[45.485879,9.204262],"verona_pn":[45.429182,10.982371],"felice":[45.437682,10.991456],"leoncino":[45.438161,10.994268],"arena":[45.439021,10.994932],"bra":[45.438786,10.993678],"mazzini":[45.440998,10.995462],"erbe":[45.443059,10.997173],"signori":[45.443466,10.998079],"arsenale":[45.442606,10.988812],"dudecope":[45.441665,10.994751],"sanzeno":[45.442582,10.97923],"castelvecchio":[45.439597,10.987395],"lamberti":[45.442979,10.997717],"anastasia":[45.44536,11.000245],"giulietta":[45.442005,10.998619],"duomo_vr":[45.447232,10.997075],"pontepietra":[45.447853,11.000103],"giusti":[45.443677,11.007581],"csp":[45.448017,11.002973],"vecia":[45.439634,10.990836],"termini":[41.901195,12.501671],"colosseo":[41.890942,12.491903],"platano":[41.878069,12.476679],"testaccio_m":[41.877602,12.47358],"sanpietro":[41.902157,12.45371],"trastevere":[41.889564,12.470508],"campo":[41.895577,12.472159],"navona":[41.898928,12.473118],"pantheon":[41.898616,12.476833],"trevi":[41.900978,12.483285],"kiko_corso":[41.904208,12.479152],"spagna":[41.905639,12.482358],"aranci":[41.884926,12.480451],"malta":[41.882849,12.47855],"circo":[41.886158,12.485309],"rogoredo":[45.433595,9.238601],"berlin":[52.524636,13.369861],"foro":[41.891641,12.48673],"piramide":[41.875679,12.482281],"ottaviano":[41.909464,12.458462],"musei":[41.904961,12.454662],"palatino":[41.889306,12.487109]};
+const C={"fra":[50.052767,8.5684702],"fra_t1":[50.0515035,8.5722696],"basel":[47.547623,7.589642],"zhb":[47.378101,8.539364],"fassbind":[47.38942,8.522042],"chur":[46.853556,9.529646],"samedan":[46.533812,9.873256],"pontresina":[46.490696,9.896398],"tirano":[46.215738,10.166609],"tirano_fs":[46.215446,10.167223],"atm_tirano":[46.215878,10.170864],"sondrio_st":[46.167199,9.872904],"stelvio":[46.170381,9.895008],"milano_c":[45.485879,9.204262],"verona_pn":[45.429182,10.982371],"felice":[45.437682,10.991456],"leoncino":[45.438161,10.994268],"arena":[45.439021,10.994932],"bra":[45.438786,10.993678],"mazzini":[45.440998,10.995462],"erbe":[45.443059,10.997173],"signori":[45.443466,10.998079],"arsenale":[45.442606,10.988812],"dudecope":[45.441665,10.994751],"sanzeno":[45.442582,10.97923],"castelvecchio":[45.439597,10.987395],"lamberti":[45.442979,10.997717],"anastasia":[45.44536,11.000245],"giulietta":[45.442005,10.998619],"duomo_vr":[45.447232,10.997075],"pontepietra":[45.447853,11.000103],"giusti":[45.443677,11.007581],"csp":[45.448017,11.002973],"vecia":[45.439634,10.990836],"termini":[41.901195,12.501671],"kibag":[41.898907,12.503346],"colosseo_m":[41.891268,12.491309],"colosseo":[41.890942,12.491903],"platano":[41.878069,12.476679],"testaccio_m":[41.877602,12.47358],"sanpietro":[41.902157,12.45371],"trastevere":[41.889564,12.470508],"campo":[41.895577,12.472159],"navona":[41.898928,12.473118],"pantheon":[41.898616,12.476833],"trevi":[41.900978,12.483285],"kiko_corso":[41.904208,12.479152],"spagna":[41.905639,12.482358],"aranci":[41.884926,12.480451],"malta":[41.882849,12.47855],"circo":[41.886158,12.485309],"rogoredo":[45.433595,9.238601],"berlin":[52.524636,13.369861],"foro":[41.891641,12.48673],"piramide":[41.875679,12.482281],"ottaviano":[41.909464,12.458462],"musei":[41.904961,12.454662],"palatino":[41.889306,12.487109]};
 
 const DAYS={
 "2026-12-24":"Qui 24 · Embarque",
@@ -231,23 +231,23 @@ const E=[
 ["2026-12-28","10:00",45,"Basilica di San Zeno","sanzeno","Seg 10h–17h.",0,"walking"],
 ["2026-12-28","10:45",45,"Castelvecchio + Ponte Scaligero (por fora)","castelvecchio","Museu fechado na segunda.",0,"walking"],
 ["2026-12-28","11:30",45,"Torre dei Lamberti","lamberti","Fecha 18h (site com dois horários).",0,"walking"],
-["2026-12-28","12:15",30,"Sant'Anastasia","anastasia","Seg 10h–17h30.",0,"walking"],
-["2026-12-28","12:45",75,"Almoço perto da Piazza delle Erbe","erbe","",0,"walking"],
-["2026-12-28","14:00",45,"Casa di Giulietta","giulietta","Reservado (comprovante no grupo do WhatsApp). Ingresso nominal: levar passaporte.",0,"walking"],
-["2026-12-28","14:45",40,"Duomo","duomo_vr","Seg 10h–17h30.",0,"walking"],
-["2026-12-28","15:25",60,"Ponte Pietra → Giardino Giusti","giusti","Entrar antes das 16h (horário a confirmar).",1,"walking"],
-["2026-12-28","16:25",50,"Castel San Pietro · pôr do sol ~16:45","csp","Funicular ou 15 min a pé.",0,"walking"],
+["2026-12-28","12:15",95,"Almoço perto da Piazza delle Erbe","erbe","Sair até 13:50: a Casa di Giulietta fica a 3 min a pé e o horário é reservado.",0,"walking"],
+["2026-12-28","14:00",30,"Casa di Giulietta","giulietta","Reservado (comprovante no grupo do WhatsApp). Ingresso nominal: levar passaporte.",0,"walking"],
+["2026-12-28","14:30",25,"Sant'Anastasia","anastasia","Seg 10h–17h30. ~7 min a pé da Casa di Giulietta.",0,"walking"],
+["2026-12-28","14:55",25,"Duomo","duomo_vr","Seg 10h–17h30. ~6 min a pé de Sant'Anastasia.",0,"walking"],
+["2026-12-28","15:20",45,"Ponte Pietra → Giardino Giusti","giusti","~18 min a pé do Duomo pela Ponte Pietra. Entrar antes das 16h (horário a confirmar). Sair do jardim até 16:05.",1,"walking"],
+["2026-12-28","16:05",70,"Castel San Pietro · pôr do sol 16:40","csp","Pôr do sol às 16:40 (sunrise-sunset.org). Do Giusti são ~1,1 km com subida, ~20 min; ou funicular. Chegar ~16:25.",0,"walking"],
 ["2026-12-28","17:15",105,"Casa Felice: descanso e trocar de roupa","felice","",0,"walking"],
 ["2026-12-28","19:00",0,"Jantar: Signorvino (Piazza Erbe 17B)","erbe","Reservado pelo TheFork, 2 pessoas.",0,"walking"],
 ["2026-12-29","07:45",45,"Café da manhã na Casa Felice","felice","Confirmar a hora em que começa o café.",1,"walking"],
 ["2026-12-29","08:30",22,"Ir para a estação Porta Nuova","verona_pn","~10 min a pé.",0,"walking"],
 ["2026-12-29","08:52",201,"Frecciarossa 8507 → Roma Termini 12:13","verona_pn","Assento 5A.",0,"walking"],
-["2026-12-29","12:20",20,"Mochilas no KiBag (Termini)","termini","€21 os dois.",0,"walking"],
+["2026-12-29","12:20",20,"Mochilas no KiBag (Termini)","kibag","€21 os dois. Fica dentro da estação, lado da Via Giolitti: depois das catracas, pegar a saída à esquerda (Via Giolitti), seguir pela calçada, entrar na galeria; é em frente ao aluguel de carros (site oficial KiBag). Aberto 7h–21h.",0,"walking"],
 ["2026-12-29","12:40",15,"Bilhetes de metrô (Termini)","termini","Tap&go: só encostar o cartão na catraca, um cartão por pessoa. Plano B: comprar todos os BIT de uma vez na máquina (€1,50 cada).",0,"walking"],
-["2026-12-29","12:55",20,"Metrô B até Colosseo","foro","Ou ~25 min a pé.",0,"transit"],
+["2026-12-29","12:55",20,"Metrô B até Colosseo","colosseo_m","Ou ~25 min a pé.",0,"transit"],
 ["2026-12-29","13:15",90,"Foro Romano + Palatino","foro","Mesmo ingresso do Coliseu. Sair 14:45 para a entrada do Coliseu.",0,"walking"],
 ["2026-12-29","15:00",75,"Coliseu (entrada 15:00)","colosseo","Chegar 14:45. Ingresso nominal: levar passaporte.",0,"walking"],
-["2026-12-29","16:15",30,"Voltar a Termini e buscar as mochilas","termini","",0,"transit"],
+["2026-12-29","16:15",30,"Voltar a Termini e buscar as mochilas","kibag","KiBag, lado da Via Giolitti. Fecha às 21h.",0,"transit"],
 ["2026-12-29","16:45",30,"Metrô B → Piramide","piramide","",0,"transit"],
 ["2026-12-29","17:15",0,"Check-in ilPlatano (presencial)","platano","Mandar mensagem antes (contato no Booking). Taxa €36.",0,"walking"],
 ["2026-12-29","19:30",0,"Jantar no Testaccio","testaccio_m","",0,"walking"],

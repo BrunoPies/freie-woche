@@ -109,6 +109,29 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
 .askf input{flex:1;font:16px Barlow;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .askf .btn{flex:none}
 .chatinfo{color:var(--mute);font-size:13px;margin:2px 0 0}
+.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz{font:600 13px Barlow;opacity:.8;letter-spacing:0}
+.top>div:first-child{flex:1}
+.tr{flex:none;display:flex;align-items:center;gap:8px}
+.gear{appearance:none;border:0;background:rgba(0,0,0,.22);color:#fff;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.gear svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{appearance:none;border:0;background:none;color:#fff;text-decoration:underline;font:600 14px Barlow;padding:4px 0;cursor:pointer}
+.ev.past .lnks{display:none}
+.ev.past .n{display:none}
+.sos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.sosb{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:var(--red);color:#fff;text-decoration:none;border-radius:12px;padding:10px 12px;min-height:64px}
+.sosb b{font:700 26px/1 "Barlow Condensed"}
+.sosb span{font-size:13px;opacity:.92}
+.sosb.big{grid-column:1/-1}
+.ct{padding:12px 0;border-bottom:1px solid var(--line)}
+.ct:last-child{border-bottom:0}
+.ct.hoje{background:light-dark(#fff4d1,#2b2512);margin:0 -14px;padding:12px 14px;border-left:5px solid var(--yel)}
+.ct .d{font-size:13px;color:var(--mute)}
+.ct .n{color:var(--mute);font-size:14px;margin-top:2px}
+.wa{background:#1f7a4d!important;color:#fff!important}
+.lnk.wa{background:light-dark(#dff3e8,#123222)!important;color:light-dark(#14532d,#86efac)!important}
+.ctn{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){.ev.now{animation:pulse 2.4s ease-in-out 2}}
 @keyframes pulse{50%{background:light-dark(#ffe9a3,#3a3214)}}
 @media(min-width:700px){main>.view:not(#v-mapa){max-width:640px;margin:0 auto}}
@@ -117,15 +140,15 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
 <body>
 <div class="app">
 <header class="top">
-  <div><div class="sub" id="today">Horário da Europa</div><div class="clock" id="clock">--:--</div></div>
-  <div class="pill" id="phase"></div>
+  <div><div class="sub" id="today">Horário da Europa</div><div class="clock"><span id="clock">--:--</span> <span class="tz">hora da Europa</span></div></div>
+  <div class="tr"><div class="pill" id="phase"></div><button class="gear" id="gearBtn" type="button" aria-label="Ajustes e instalação"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
 
 <main id="main">
 <section class="view" id="v-agora" aria-label="Agora">
   <div class="hero">
     <div class="panel" id="nowP"><div class="lab">AGORA · onde deveríamos estar</div><div class="big" id="nowT">Carregando…</div><div class="sub" id="nowN"></div><div class="where" id="nowW"></div></div>
-    <div class="panel" id="nextP"><div class="lab">PRÓXIMO PASSO</div><div class="big" id="nextT"></div><div class="sub" id="nextN"></div><span class="cd" id="nextC"></span><div class="where" id="nextW"></div>
+    <div class="panel" id="nextP"><div class="lab">PRÓXIMO PASSO</div><div class="big" id="nextT"></div><div class="sub clamp" id="nextN"></div><button class="more" id="nextMore" type="button" hidden>ver mais</button><br><span class="cd" id="nextC"></span><div class="where" id="nextW"></div>
       <div class="btns"><a class="btn" id="routeBtn" target="_blank" rel="noopener">Rota até lá</a><button class="btn ghost" id="gpsBtn" type="button">Ligar GPS</button><button class="btn ghost" id="meBtn" type="button">Ver no mapa</button></div>
       <div class="gps" id="gpsS">GPS desligado. Toque em "Ligar GPS" para ver onde vocês estão.</div></div>
   </div>
@@ -138,6 +161,7 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
 
 <section class="view" id="v-roteiro" aria-label="Roteiro" hidden>
   <div class="dayhead"><div class="days" id="days" role="tablist"></div><div class="dnote" id="dnote"></div></div>
+  <div id="ddocs" style="padding:8px 16px 0"></div>
   <ol class="tl" id="tl"></ol>
   <div style="height:16px"></div>
 </section>
@@ -159,7 +183,17 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
   </form>
 </section>
 
-<section class="view" id="v-mais" aria-label="Mais" hidden>
+<section class="view" id="v-contatos" aria-label="Contatos" hidden>
+  <div class="sec" style="padding-bottom:0"><h2>Bilhetes e ingressos</h2><div class="card" id="ctDocs"></div></div>
+  <div class="sec"><h2>Emergência</h2><div class="sos" id="sos"></div></div>
+  <div class="sec" style="padding-top:0"><h2>Hospedagens</h2><div class="card" id="ctHosp"></div></div>
+  <div class="sec" style="padding-top:0"><h2>Seguro viagem</h2><div class="card" id="ctSeg"></div></div>
+  <div class="sec" style="padding-top:0"><h2>Consulados do Brasil</h2><div class="card" id="ctCons"></div></div>
+  <div class="sec" style="padding-top:0"><h2>Outros</h2><div class="card" id="ctOut"></div>
+  <p class="foot">Números tirados das confirmações do Booking, do voucher do seguro e dos sites oficiais (gov.br, ch.ch, europa.eu). O botão WhatsApp só funciona se o número tiver WhatsApp; se não tiver, use Ligar. Ligações internacionais podem ser cobradas pela operadora.</p></div>
+</section>
+
+<section class="view" id="v-mais" aria-label="Ajustes" hidden>
   <div class="sec">
     <h2>Instalar no celular</h2>
     <div class="card" style="padding:12px 14px">
@@ -189,7 +223,7 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
   <button class="tab" role="tab" data-v="mapa" type="button"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button>
   <button class="tab" role="tab" data-v="tarefas" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>Tarefas<span class="badge" id="badge" hidden></span></button>
   <button class="tab" role="tab" data-v="perguntar" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4"/><circle cx="12" cy="14.6" r=".4"/></svg>Perguntar</button>
-  <button class="tab" role="tab" data-v="mais" type="button"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais</button>
+  <button class="tab" role="tab" data-v="contatos" type="button"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Contatos</button>
 </nav>
 </div>
 
@@ -209,18 +243,18 @@ const DAYS={
 "2026-12-31":"Qui 31 · Roma, centro",
 "2027-01-01":"Sex 1º · Roma → Zurique → trem noturno",
 "2027-01-02":"Sáb 2 · Berlim"};
-const DNOTE={"2026-12-24":"Voo direto GRU → Frankfurt. Horário de saída: ver bilhete (horário de Brasília).","2026-12-26":"O bilhete Chur–Tirano deixa descer no caminho (sugestão: Poschiavo).","2027-01-01":"Bilhete do NightJet tem que estar IMPRESSO em A4."};
+const DNOTE={"2026-12-24":"Horários de Brasília. LA3421 Porto Alegre 16:10 → Guarulhos 17:55: chega no Terminal 2 (em Porto Alegre há um só terminal de passageiros). LA8070 Guarulhos 23:30 → Frankfurt 15:25 do dia 25 (hora alemã): sai do Terminal 3. Terminais conferidos no painel oficial do GRU em 21/12; conferir no dia. No check-in em Porto Alegre, ver se a etiqueta da mala diz FRA (vai direto); se disser GRU, retirar e despachar de novo em Guarulhos.","2026-12-26":"O bilhete Chur–Tirano deixa descer no caminho (sugestão: Poschiavo).","2027-01-01":"Bilhete do NightJet tem que estar IMPRESSO em A4."};
 
 // [dia, hora, duração min (0 = até o próximo), título, local, nota, aConfirmar, modo do mapa]
 const E=[
 ["2026-12-25","15:25",0,"Pouso em Frankfurt (LA8070, horário alemão)","fra_t1","Horário alterado pela LATAM: era 14:55. Terminal 1 segundo os rastreadores de voo (confirmar no painel). Ordem: 1) controle de passaporte (EES); 2) esteira de bagagem; 3) alfândega, saída verde; 4) saguão de desembarque.",1,"walking"],
 ["2026-12-25","15:35",30,"Controle de passaporte (EES)","fra_t1","Pelo mapa oficial do aeroporto (portão B45, o do voo de 21/12): subir ao nível 3 e seguir pelo píer B até o prédio central; o controle fica no nível 3, no fim do píer. Ali: máquina EES (escanear passaporte, foto, digitais; são 4 no terminal) e depois o guichê, ou direto no guichê. Depois descer ao nível 1: esteiras do hall B (11 a 22). Do B45 até a esteira são ~780 m, 9 min a pé. O portão pode mudar no dia: abrir o mapa oficial, que mostra o portão do dia e traça a rota (botão Navigate). O app Travel to Europe não vale para a Alemanha.",1,"walking",["Mapa do aeroporto","https://map.frankfurt-airport.com/?v=search&search=LA8070"]],
 ["2026-12-25","17:20",10,"Ir à estação de longa distância (Fernbahnhof)","fra","Do saguão do Terminal 1, seguir as placas \"Fernbahnhof / Long-distance trains\" (passarela coberta, ~300 m em linha reta até o saguão da estação). NÃO é a estação regional (Regionalbahnhof, S-Bahn) que fica embaixo do terminal. Ir assim que sair da alfândega, sem esperar dar 17:20.",0,"walking"],
-["2026-12-25","17:52",175,"ICE 201 → Basel SBB (chega 20:47)","fra","O bilhete vale para os dois: viajar juntos, com passaporte.",0,"transit"],
+["2026-12-25","17:52",175,"ICE 201 → Basel SBB (chega 20:47)","fra","O bilhete vale para os dois: viajar juntos, com passaporte. Chega em Basel na plataforma 4; o IC 789 sai da plataforma 8.",0,"transit"],
 ["2026-12-25","21:07",53,"IC 789 Basel (plat. 8) → Zürich HB 22:00","basel","Troca de 20 min. Chega na plataforma 18.",0,"walking"],
 ["2026-12-25","22:00",15,"Comprar bilhete de bonde (ZVV) em Zürich HB","zhb","Máquina da estação ou app SBB. Alternativa sem bilhete: ~25 min a pé.",0,"walking"],
 ["2026-12-25","22:15",20,"Bonde até o hotel","fassbind","",0,"transit"],
-["2026-12-25","22:35",0,"Check-in Hotel Züri by Fassbind","fassbind","Pagar CHF 7 de taxa. Pedir a breakfast box.",0,"walking"],
+["2026-12-25","22:35",0,"Check-in Hotel Züri by Fassbind","fassbind","Recepção 24h; check-in sozinho na máquina com o QR code do e-mail do hotel. Taxa CHF 7 (3,50 por pessoa): dá para pagar antes no app do hotel (link no e-mail de 26/08), junto com a ficha de registro. Pedir a breakfast box.",0,"walking"],
 ["2026-12-26","06:00",20,"Café da manhã / breakfast box","fassbind","Dá para levar e comer no trem.",0,"walking"],
 ["2026-12-26","06:20",15,"Comprar bilhete de bonde (ZVV)","fassbind","Máquina na parada ou app SBB. Alternativa sem bilhete: sair 06:30 e ir a pé (~25 min).",0,"walking"],
 ["2026-12-26","06:35",20,"Bonde até Zürich HB","zhb","Chegar ~06:55 com folga para o IC das 07:07.",0,"transit"],
@@ -275,10 +309,10 @@ const E=[
 ["2026-12-29","19:30",0,"Jantar no Testaccio","testaccio_m","",0,"walking"],
 ["2026-12-30","06:45",15,"Bilhete de metrô (Piramide)","piramide","Tap&go ou BIT já comprado. Se faltar BIT, comprar na máquina.",0,"walking"],
 ["2026-12-30","07:00",45,"Metrô Piramide → Ottaviano","ottaviano","Linha B até Termini, depois linha A até Ottaviano (~40 min). Metrô abre 5h30.",0,"transit"],
-["2026-12-30","07:55",35,"Ponto de encontro: Viale Vaticano 100","musei","Chegar até 08:15. O voucher NÃO é o ingresso: retirar o ingresso oficial com a equipe da Discover Rome Tours no ponto (voucher impresso ou no celular). Fornecedor: +39 324 815 1009.",0,"walking"],
-["2026-12-30","08:30",180,"Museus Vaticanos + Capela Sistina (entrada 08:30)","musei","Já pago. Ombros e joelhos cobertos (proibido short e minissaia), sem chapéu, SEM MOCHILA. Sem flash; na Sistina não fotografar.",0,"walking"],
+["2026-12-30","07:55",35,"Entrada dos Museus: Viale Vaticano 100","musei","Ingressos oficiais já emitidos, um em nome de cada um (Corridoio 1 / Passageway 1). Chegar até 08:15. Ficar na fila de quem tem reserva, à direita da entrada principal do Corredor 1: mostrar o ingresso (celular ou impresso) junto com o PASSAPORTE. Essa fila de documento e segurança não dá para pular. Depois do detector de metais, ir direto às catracas do 1º andar. Se o ingresso não abrir: Find Rome Tours, e-mail ou WhatsApp +39 351 953 4545.",0,"walking"],
+["2026-12-30","08:30",180,"Museus Vaticanos + Capela Sistina (entrada 08:30)","musei","Ingresso válido só neste dia e horário, não reembolsável. Ombros e joelhos cobertos (proibido short e minissaia), sem chapéu. Mochila vai para o guarda-volumes (grátis). Sem flash; na Sistina não fotografar.",0,"walking"],
 ["2026-12-30","11:45",0,"Almoço perto do Vaticano","musei","",0,"walking"],
-["2026-12-30","13:30",180,"Basílica e Praça de São Pedro","sanpietro","Quarta abre à tarde (a confirmar). Ombros e joelhos cobertos. Cúpula ~€10.",1,"walking"],
+["2026-12-30","13:30",180,"Basílica e Praça de São Pedro","sanpietro","Entrada grátis, sem ingresso. Quarta abre à tarde (a confirmar). Ombros e joelhos cobertos. Cúpula ~€10.",1,"walking"],
 ["2026-12-30","17:00",0,"Trastevere e jantar","trastevere","",0,"walking"],
 ["2026-12-31","09:30",30,"Campo de' Fiori","campo","",0,"transit"],
 ["2026-12-31","10:00",40,"Piazza Navona","navona","",0,"walking"],
@@ -303,12 +337,70 @@ const T=[
 ["t1","Comprar no app Trenord: Sondrio → Milano C.le 27/12, início 05:00 (€12 cada)","2026-12-26","Conferido 15/12: RE 2813 05:28. Tirano → Sondrio fica para o dia."],
 ["t2","Perguntar à Casa Felice a hora do café da manhã de 29/12","2026-12-20","Mochilas no dia 27 já confirmadas."],
 ["t3","Confirmar com Sondrio: chegada ~17:30–18:30 e saída às 04:40","2026-12-20","Mensagem no WhatsApp dizia 05:00."],
-["t7","Corrigir nome no ingresso do Coliseu (Pires → Pies)","2026-12-22","Só de 21/12 20h a 22/12 20h (Brasília), pelo botão Editar."],
+["t7","Corrigir nome no ingresso do Coliseu (Pires → Pies)","2026-12-22","Pedido de troca de sobrenome enviado em 21/12 pelo formulário oficial. Esperar o e-mail (brunoapies@) com o ingresso novo."],
 ["t8","Imprimir o bilhete do NightJet em A4","2026-12-23",""],
-["t9","Dinheiro em espécie: sacar ≥ €110 em Tirano (26/12) e CHF 7 para a taxa de Zurique","2026-12-25","O dinheiro está na Revolut: só Sondrio (€59) e as taxas de Verona (€14) e Roma (€36) exigem espécie."],
+["t9","Dinheiro em espécie: sacar ≥ €110 em Tirano (26/12) e CHF 7 para a taxa de Zurique","2026-12-25","O dinheiro está na Revolut: só Sondrio (€59) e as taxas de Verona (€14) e Roma (€36) exigem espécie. A taxa de Zurique dá para pagar no app do hotel (e-mail de 26/08); aí não precisa de franco."],
 ["t10","Mensagem ao anfitrião de Roma antes de chegar (contato no Booking)","2026-12-29",""]
 ];
 
+const DOCS_DIR="https://drive.google.com/drive/folders/1ERiYY_UTprmIuaNDOq4QEVX7mkVbYAgM";
+const DOCS=[["2026-12-25","Trem Frankfurt → Basel → Zurique (os dois)","1wUda-wlvWcCEKAl7xNq3DV35dp8ZI_KR"],
+["2026-12-25","Hotel Züri by Fassbind","1_KHp2goe5x0w4giry1FTOVV9KUzDjGlU"],
+["2026-12-26","Trem Zurique → Chur (os dois)","1OtSA2ieQpnyj1Wob2RN6p84nq3TUd0wf"],
+["2026-12-26","Trem Chur → Tirano, Bernina (os dois)","1DSOaD1rnY0xBpECLjYjNWXQyR1ttTjQM"],
+["2026-12-26","Hospedagem Sondrio","114zJZyeXLnVzy7z87mGeGxIso8B3-Uxj"],
+["2026-12-27","Trem Milano → Verona · Bruno","1hY89pE4gmMVqNuLQy0JiCdA4-_-H4aY0"],
+["2026-12-27","Trem Milano → Verona · Eduarda","1kvC3cROEl1w2nSVj37zHJPvwscOf2oVO"],
+["2026-12-27","Hospedagem Verona, Casa Felice","1nZNH1aOn9rG7wF2JT1yXS7B0c5uEJtUh"],
+["2026-12-27","Verona Card · ingresso 1","1_GuHoqh51Vnugf1F6n8eNMeIWDcIjjst"],
+["2026-12-27","Verona Card · ingresso 2","1WCSuFJeDBZjwYen-oxwARzmo0OjB4KlI"],
+["2026-12-28","Ingresso Casa di Giulietta (os dois)","165nY9LhODsMCF8dEpDsorxj24frKFTfi"],
+["2026-12-29","Trem Verona → Roma · Bruno","1TalAOyYxY9OOVZIF-I712AYOigXOf_VS"],
+["2026-12-29","Trem Verona → Roma · Eduarda","1N-LzRdPBnJsdgsGQmWVGK1iOzzrvX3_0"],
+["2026-12-29","Ingresso Coliseu (os dois)","1-_7iPTq2QpjHviysIInrMXgvKW78l8-b"],
+["2026-12-29","Hospedagem Roma, ilPlatano","19yq8HGetn3cAfkDQ7IrR4hvcQpe49pKn"],
+["2026-12-30","Ingresso Museus Vaticanos (os dois)","175kNS4m3PfcgQRgdpyAnXnPua1t11TB0"],
+["2027-01-01","Trem Roma → Milano → Zurique · Bruno","1wvxWwrZNcHhMdEBwjWi1_iPqjcvacs-a"],
+["2027-01-01","Trem Roma → Milano → Zurique · Eduarda","1IuNhzSBEAP59OdVl25UJWHDORkojq76A"],
+["2027-01-01","NightJet Zurique → Berlim (os dois, IMPRESSO em A4)","1-mGie9qR2DSSS8CE0TDMxtL-QhHcyHXe"]];
+const docUrl=id=>"https://drive.google.com/file/d/"+id+"/view";
+// Contatos. tel: só dígitos com +. wa: 1 = mostrar botão WhatsApp.
+const HOSP=[
+ {p:"fassbind",de:"2026-12-25",ate:"2026-12-26",nome:"Züri by Fassbind",end:"Heinrichstrasse 254, Zürich",tel:"+41444481818",mail:"z@byf.ch",n:"Recepção 24h. O hotel só se comunica por e-mails @byf.ch ou @book-onlinenow.net e nunca pede pagamento por WhatsApp."},
+ {p:"stelvio",de:"2026-12-26",ate:"2026-12-27",nome:"Affittacamere Stelvio",end:"Via Stelvio 23, Sondrio",tel:"+393480123927",wa:1,n:"Não responde pelo Booking: usar este número. Pagar €59 em dinheiro."},
+ {p:"felice",de:"2026-12-27",ate:"2026-12-29",nome:"Casa Felice (anfitrião)",end:"Corso Porta Nuova 3, Verona",tel:"+393288411133",wa:1,n:"Entrada pela porta ao lado da loja Redoro, Scala B, 1º andar."},
+ {p:"platano",de:"2026-12-29",ate:"2027-01-01",nome:"ilPlatano-Testaccio",end:"Via Ginori 7, Roma",tel:"+393382348828",wa:1,n:""}];
+const SOS=[["112","Emergência","Itália, Alemanha e Suíça",1],["117","Polícia","Suíça"],["144","Ambulância","Suíça"],["118","Bombeiros","Suíça"]];
+const SEG=[{nome:"Central de assistência (WhatsApp 1)",tel:"+5521986690400",wa:1,n:"Só texto e foto, nada de áudio. Ter o voucher em mãos (PDF no Drive)."},
+ {nome:"Central de assistência (WhatsApp 2)",tel:"+5521972484794",wa:1,n:""},
+ {nome:"Viagens internacionais (ligação a cobrar)",tel:"+552132316314",n:"Fonte: voucher do seguro."}];
+const CONS=[{nome:"Plantão consular de Roma",tel:"+393331184682",n:"Só emergência: morte, hospitalização, prisão, sequestro de menores, agressão. Consulado fechado em 24 e 25/12."},
+ {nome:"Plantão consular de Milão",tel:"+393357278117",wa:1,n:"Emergência com risco à vida, à segurança ou à dignidade. Ligação ou WhatsApp."},
+ {nome:"Consulado em Zurique",mail:"assist.cgzurique@itamaraty.gov.br",n:"Em ameaça ou violência, primeiro a polícia (117), depois este e-mail."},
+ {nome:"Passaporte perdido ou roubado",n:"Não é emergência consular: ir ao consulado da cidade em horário de atendimento."}];
+const OUT=[{nome:"Booking.com, atendimento 24h",tel:"+442033202609",n:"Para problema com qualquer hospedagem."},
+ {nome:"Polícia de Transportes da SBB (trens na Suíça)",tel:"0800117117",n:""}];
+const fmtTel=t=>t.startsWith("+55")?t.replace(/^\+55(\d\d)(\d{4,5})(\d{4})$/,"+55 $1 $2-$3"):t.replace(/^(\+\d\d)(\d{2,3})(\d{3})(\d+)$/,"$1 $2 $3 $4");
+function ctBtns(c){let h="";
+  if(c.wa)h+='<a class="lnk wa" target="_blank" rel="noopener" href="https://wa.me/'+c.tel.replace(/\D/g,"")+'">WhatsApp</a>';
+  if(c.tel)h+='<a class="lnk" href="tel:'+c.tel+'">Ligar</a>';
+  if(c.mail)h+='<a class="lnk" href="mailto:'+c.mail+'">E-mail</a>';
+  if(c.p)h+='<a class="lnk" target="_blank" rel="noopener" href="'+route(c.p,"walking")+'">Rota</a>';
+  return h?'<div class="lnks">'+h+"</div>":""}
+function ctRow(c,extra,cls){return '<div class="ct'+(cls||"")+'">'+(extra||"")+"<b>"+esc(c.nome)+"</b>"+(c.end||c.tel?'<div class="d">'+esc([c.end,c.tel&&fmtTel(c.tel)].filter(Boolean).join(" · "))+"</div>":"")+(c.n?'<div class="n">'+esc(c.n)+"</div>":"")+ctBtns(c)+"</div>"}
+function docLinks(day,empty){const l=DOCS.filter(d=>d[0]===day);return l.length?'<div class="lnks">'+l.map(d=>'<a class="lnk" target="_blank" rel="noopener" href="'+docUrl(d[2])+'">'+esc(d[1])+"</a>").join("")+"</div>":(empty?'<div class="n">'+esc(empty)+"</div>":"")}
+function renderContacts(){
+  const today=dkey(now());
+  $("sos").innerHTML=SOS.map(x=>'<a class="sosb'+(x[3]?" big":"")+'" href="tel:'+x[0]+'"><b>'+x[0]+"</b><span>"+esc(x[1])+" · "+esc(x[2])+"</span></a>").join("");
+  $("ctHosp").innerHTML=HOSP.map(c=>{const on=today>=c.de&&today<c.ate;
+    return ctRow(c,'<div class="d">'+ddmm(c.de)+" → "+ddmm(c.ate)+(on?" · hoje":"")+"</div>",on?" hoje":"")}).join("");
+  $("ctDocs").innerHTML='<div class="ct"><b>Pasta no Google Drive</b><div class="n">Todos os PDFs em ordem de data. Abre só com a conta do Google que tem acesso. Os impressos continuam sendo o principal.</div><div class="lnks"><a class="lnk" target="_blank" rel="noopener" href="'+DOCS_DIR+'">Abrir a pasta</a></div></div>'+
+    '<div class="ct"><b>Do dia '+ddmm(curDay())+'</b>'+docLinks(curDay(),"Nenhum bilhete neste dia.")+"</div>";
+  $("ctSeg").innerHTML=SEG.map(c=>ctRow(c)).join("");
+  $("ctCons").innerHTML=CONS.map(c=>ctRow(c)).join("");
+  $("ctOut").innerHTML=OUT.map(c=>ctRow(c)).join("");
+}
+const HBYP=Object.fromEntries(HOSP.map(c=>[c.p,c]));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ts=(d,t)=>{const[y,m,dd]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number);return Date.UTC(y,m-1,dd,h-1,mi)};
@@ -379,7 +471,7 @@ function placeMe(){
 }
 
 /* ---------- Abas ---------- */
-const VIEWS=["agora","roteiro","mapa","tarefas","perguntar","mais"];
+const VIEWS=["agora","roteiro","mapa","tarefas","perguntar","contatos","mais"];
 function show(v,push){
   if(!VIEWS.includes(v))v="agora";
   view=v;
@@ -389,6 +481,7 @@ function show(v,push){
   $("main").scrollTop=0;
   if(v==="roteiro")scrollToNow();
   if(v==="perguntar")renderChat();
+  if(v==="contatos")renderContacts();
   refreshMap(true);
 }
 function scrollToNow(){const el=document.querySelector("#tl .ev.now")||document.querySelector("#tl .ev:not(.past)");if(el)el.scrollIntoView({block:"center"})}
@@ -399,7 +492,7 @@ addEventListener("popstate",()=>show(location.hash.slice(1),false));
 function render(){
   const n=now(),s=state();
   $("clock").textContent=hhmm(n);
-  $("today").textContent=(DAYS[dkey(n)]||eu(n).toISOString().slice(0,10).split("-").reverse().join("/"))+" · horário da Europa";
+  $("today").textContent=DAYS[dkey(n)]||eu(n).toISOString().slice(0,10).split("-").reverse().join("/");
   const wNow=$("nowW"),wNext=$("nextW");wNow.textContent="";wNext.textContent="";
   let phase;
   if(s.pre){
@@ -418,7 +511,9 @@ function render(){
   const nx=s.next;
   $("nextP").style.display=nx?"":"none";
   if(nx){
-    $("nextT").textContent=nx.t+" · "+nx.title;$("nextN").textContent=(nx.note||"")+(nx.tbc?" (a confirmar)":"");
+    $("nextT").textContent=nx.t+" · "+nx.title;const nt=(nx.note||"")+(nx.tbc?" (a confirmar)":"");
+    if($("nextN").textContent!==nt){$("nextN").textContent=nt;$("nextN").classList.add("clamp");$("nextMore").textContent="ver mais"}
+    requestAnimationFrame(()=>{const el=$("nextN");$("nextMore").hidden=!(el.scrollHeight>el.clientHeight+2||!el.classList.contains("clamp"))});
     $("nextC").textContent=(nx.d!==dkey(n)?ddmm(nx.d)+" · ":"")+"em "+dur(nx.s-n);
     $("routeBtn").href=route(nx.p,nx.mode);
     if(me){const d=dist([me.lat,me.lng],C[nx.p]),wm=walkMin(d),left=Math.round((nx.s-n)/6e4);
@@ -442,12 +537,13 @@ function renderDays(day){
   const html=Object.entries(DAYS).map(([k,v])=>'<button class="day" role="tab" type="button" data-d="'+k+'" aria-pressed="'+(k===day)+'">'+esc(v.split(" · ")[0])+"</button>").join("");
   if(html!==lastDays){lastDays=html;["days","mdays"].forEach(id=>{const el=$(id);el.innerHTML=html;const b=el.querySelector('[aria-pressed="true"]');if(b)el.scrollLeft=b.offsetLeft-el.clientWidth/2+b.offsetWidth/2})}
   $("dnote").textContent=DAYS[day]+(DNOTE[day]?" — "+DNOTE[day]:"");
+  $("ddocs").innerHTML=docLinks(day)?'<div class="dnote" style="margin:0">Bilhetes do dia (Drive):</div>'+docLinks(day):"";
 }
 function renderTL(day,s){
   const n=now(),list=ev.filter(e=>e.d===day);
   $("tl").innerHTML=list.length?list.map((e,k)=>{const cls=s.cur&&e.i===s.cur.i&&!s.free?"now":(e.end<=n?"past":"");
     return '<li class="ev '+cls+'"><div class="t">'+e.t+'</div><div><b>'+(k+1)+". "+esc(e.title)+"</b>"+(e.tbc?'<span class="tag">a confirmar</span>':"")+
-    (e.note?'<div class="n">'+esc(e.note)+"</div>":"")+'<div class="lnks"><a class="lnk" target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota</a><button class="lnk" type="button" data-i="'+e.i+'">No mapa</button><a class="lnk" target="_blank" rel="noopener" href="'+view_(e.p)+'">Google Maps</a>'+(e.x?'<a class="lnk" target="_blank" rel="noopener" href="'+e.x[1]+'">'+esc(e.x[0])+"</a>":"")+'</div></div></li>'}).join(""):'<li class="ev"><div class="t">—</div><div>'+esc(DNOTE[day]||"Sem horários neste dia.")+"</div></li>";
+    (e.note?'<div class="n">'+esc(e.note)+"</div>":"")+'<div class="lnks">'+(HBYP[e.p]&&HBYP[e.p].wa?'<a class="lnk wa" target="_blank" rel="noopener" href="https://wa.me/'+HBYP[e.p].tel.replace(/\D/g,"")+'">WhatsApp</a>':"")+(HBYP[e.p]?'<a class="lnk" href="tel:'+HBYP[e.p].tel+'">Ligar</a>':"")+'<a class="lnk" target="_blank" rel="noopener" href="'+route(e.p,e.mode)+'">Rota</a><button class="lnk" type="button" data-i="'+e.i+'">No mapa</button><a class="lnk" target="_blank" rel="noopener" href="'+view_(e.p)+'">Google Maps</a>'+(e.x?'<a class="lnk" target="_blank" rel="noopener" href="'+e.x[1]+'">'+esc(e.x[0])+"</a>":"")+'</div></div></li>'}).join(""):'<li class="ev"><div class="t">—</div><div>'+esc(DNOTE[day]||"Sem horários neste dia.")+"</div></li>";
 }
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=ev[+b.dataset.i];selDay=x.d;pendingPopup=x.i;lastMap="";show("mapa",true)});
 function pickDay(e){const b=e.target.closest(".day");if(!b)return;selDay=b.dataset.d;lastMap="";render();if(view==="roteiro")$("main").scrollTop=0}
@@ -465,6 +561,8 @@ function renderTaskInfo(){
   a.textContent=pend.length?(late?late+" tarefa"+(late>1?"s":"")+" atrasada"+(late>1?"s":"")+" · ":"")+pend.length+" pendente"+(pend.length>1?"s":"")+" › ver tarefas":"";
 }
 $("taskAlert").addEventListener("click",()=>show("tarefas",true));
+$("nextMore").addEventListener("click",()=>{const on=$("nextN").classList.toggle("clamp");$("nextMore").textContent=on?"ver mais":"ver menos"});
+$("gearBtn").addEventListener("click",()=>show(view==="mais"?"agora":"mais",true));
 $("tasks").addEventListener("change",e=>{const id=e.target.dataset.t;if(!id)return;done[id]=e.target.checked;try{localStorage.setItem("fw-done",JSON.stringify(done))}catch(x){}renderTasks();render()});
 $("simGo").addEventListener("click",()=>{const v=$("simIn").value;if(!v)return;const[d,t]=v.split("T");sim=ts(d,t);selDay=null;lastMap="";render();renderTasks();show("agora",true)});
 $("simOff").addEventListener("click",()=>{sim=null;selDay=null;lastMap="";render();renderTasks();show("agora",true)});

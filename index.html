@@ -230,7 +230,7 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:v
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 {
-const C={"fra":[50.052767,8.5684702],"fra_t1":[50.0515035,8.5722696],"basel":[47.547623,7.589642],"zhb":[47.378101,8.539364],"fassbind":[47.38942,8.522042],"chur":[46.853556,9.529646],"samedan":[46.533812,9.873256],"pontresina":[46.490696,9.896398],"tirano":[46.215738,10.166609],"tirano_fs":[46.215446,10.167223],"atm_tirano":[46.215878,10.170864],"sondrio_st":[46.167199,9.872904],"stelvio":[46.170381,9.895008],"milano_c":[45.485879,9.204262],"verona_pn":[45.429182,10.982371],"felice":[45.437682,10.991456],"leoncino":[45.438161,10.994268],"arena":[45.439021,10.994932],"bra":[45.438786,10.993678],"mazzini":[45.440998,10.995462],"erbe":[45.443059,10.997173],"signori":[45.443466,10.998079],"arsenale":[45.442606,10.988812],"dudecope":[45.441665,10.994751],"sanzeno":[45.442582,10.97923],"castelvecchio":[45.439597,10.987395],"lamberti":[45.442979,10.997717],"anastasia":[45.44536,11.000245],"giulietta":[45.442005,10.998619],"duomo_vr":[45.447232,10.997075],"pontepietra":[45.447853,11.000103],"giusti":[45.443677,11.007581],"csp":[45.448017,11.002973],"vecia":[45.439634,10.990836],"termini":[41.901195,12.501671],"kibag":[41.898907,12.503346],"colosseo_m":[41.891268,12.491309],"colosseo":[41.890942,12.491903],"platano":[41.878069,12.476679],"testaccio_m":[41.877602,12.47358],"sanpietro":[41.902157,12.45371],"trastevere":[41.889564,12.470508],"campo":[41.895577,12.472159],"navona":[41.898928,12.473118],"pantheon":[41.898616,12.476833],"trevi":[41.900978,12.483285],"kiko_corso":[41.904208,12.479152],"spagna":[41.905639,12.482358],"aranci":[41.884926,12.480451],"malta":[41.882849,12.47855],"circo":[41.886158,12.485309],"rogoredo":[45.433595,9.238601],"berlin":[52.524636,13.369861],"foro":[41.891641,12.48673],"piramide":[41.875679,12.482281],"ottaviano":[41.909464,12.458462],"musei":[41.904961,12.454662],"palatino":[41.889306,12.487109]};
+const C={"fra":[50.052767,8.5684702],"fra_t1":[50.0515035,8.5722696],"basel":[47.547623,7.589642],"zhb":[47.378101,8.539364],"fassbind":[47.38942,8.522042],"chur":[46.853556,9.529646],"samedan":[46.533812,9.873256],"pontresina":[46.490696,9.896398],"tirano":[46.215738,10.166609],"tirano_fs":[46.215446,10.167223],"atm_tirano":[46.215878,10.170864],"sondrio_st":[46.167199,9.872904],"stelvio":[46.170381,9.895008],"milano_c":[45.485879,9.204262],"verona_pn":[45.429182,10.982371],"felice":[45.437682,10.991456],"leoncino":[45.438161,10.994268],"arena":[45.439021,10.994932],"bra":[45.438786,10.993678],"mazzini":[45.440998,10.995462],"erbe":[45.443059,10.997173],"signori":[45.443466,10.998079],"arsenale":[45.442606,10.988812],"dudecope":[45.441665,10.994751],"sanzeno":[45.442582,10.97923],"castelvecchio":[45.439597,10.987395],"lamberti":[45.442979,10.997717],"anastasia":[45.44536,11.000245],"giulietta":[45.442005,10.998619],"duomo_vr":[45.447232,10.997075],"pontepietra":[45.447853,11.000103],"giusti":[45.443677,11.007581],"csp":[45.448017,11.002973],"vecia":[45.439634,10.990836],"termini":[41.901195,12.501671],"kibag":[41.898907,12.503346],"colosseo_m":[41.891268,12.491309],"colosseo":[41.890942,12.491903],"mastello":[41.8807011,12.4774803],"platano":[41.878069,12.476679],"testaccio_m":[41.877602,12.47358],"sanpietro":[41.902157,12.45371],"trastevere":[41.889564,12.470508],"campo":[41.895577,12.472159],"navona":[41.898928,12.473118],"pantheon":[41.898616,12.476833],"trevi":[41.900978,12.483285],"kiko_corso":[41.904208,12.479152],"spagna":[41.905639,12.482358],"aranci":[41.884926,12.480451],"malta":[41.882849,12.47855],"circo":[41.886158,12.485309],"rogoredo":[45.433595,9.238601],"berlin":[52.524636,13.369861],"foro":[41.891641,12.48673],"piramide":[41.875679,12.482281],"ottaviano":[41.909464,12.458462],"musei":[41.904961,12.454662],"palatino":[41.889306,12.487109]};
 
 const DAYS={
 "2026-12-24":"Qui 24 · Embarque",
@@ -266,8 +266,8 @@ const E=[
 ["2026-12-26","13:20",0,"Tempo livre em Tirano","tirano","Trem regional para Sondrio aos :08 de cada hora (31 min).",0,"walking"],
 ["2026-12-26","16:53",15,"Comprar bilhete Trenord Tirano → Sondrio","tirano_fs","É na estação italiana (FS/Trenord), ao lado da estação da RhB onde vocês chegaram: seguir as placas Trenitalia/Trenord. No Google Maps os nomes das duas estações confundem; vale o ponto do app. App Trenord ou máquina da estação. No app, escolher início ~13h: vale 6h em qualquer trem.",0,"walking"],
 ["2026-12-26","17:08",31,"Regional Tirano → Sondrio","tirano_fs","Sai da estação italiana (FS/Trenord), não da estação da RhB. Trem a cada hora aos :08 (31 min). €3,80 por pessoa. Bilhete digital Trenord vale 6h a partir do horário escolhido na compra, sem validar.",0,"walking"],
-["2026-12-26","18:00",0,"Check-in Affittacamere Stelvio","stelvio","Pagar €59 EM DINHEIRO. Combinar saída às 05:00.",0,"walking"],
-["2026-12-27","04:40",25,"Sair a pé para a estação de Sondrio","sondrio_st","~1,7 km, ~25 min com mochila.",0,"walking"],
+["2026-12-26","18:00",0,"Self check-in Affittacamere Stelvio","stelvio","Anfitrião respondeu em 22/12: tudo self. No próprio dia 26 ele pede os documentos pelo WhatsApp e manda as instruções de entrada. €59 EM DINHEIRO: deixar no quarto na saída. Emergência: ele ou alguém pode vir.",0,"walking"],
+["2026-12-27","04:40",25,"Sair a pé para a estação de Sondrio","sondrio_st","Antes de sair: deixar os €59 no quarto e devolver as chaves no lugar onde foram pegas. ~1,7 km, ~25 min com mochila.",0,"walking"],
 ["2026-12-27","05:05",15,"Comprar bilhete Trenord (se ainda não comprado)","sondrio_st","Melhor comprar antes no app, início 05:00. Máquina da estação como reserva.",0,"walking"],
 ["2026-12-27","05:28",133,"Regional Sondrio → Milano Centrale 07:41","sondrio_st","RE 2813, sem baldeação. €12 por pessoa (2ª classe). Conferido no site da Trenord em 15/12.",0,"walking"],
 ["2026-12-27","07:45",0,"Milão: café da manhã, KIKO da Centrale, comprar almoço","milano_c","KIKO dentro da estação, 08–21h.",0,"walking"],
@@ -291,11 +291,11 @@ const E=[
 ["2026-12-28","14:00",30,"Casa di Giulietta","giulietta","Reservado (comprovante no grupo do WhatsApp). Ingresso nominal: levar passaporte.",0,"walking"],
 ["2026-12-28","14:30",25,"Sant'Anastasia","anastasia","Seg 10h–17h30. ~7 min a pé da Casa di Giulietta.",0,"walking"],
 ["2026-12-28","14:55",25,"Duomo","duomo_vr","Seg 10h–17h30. ~6 min a pé de Sant'Anastasia.",0,"walking"],
-["2026-12-28","15:20",45,"Ponte Pietra → Giardino Giusti","giusti","~18 min a pé do Duomo pela Ponte Pietra. Entrar antes das 16h (horário a confirmar). Sair do jardim até 16:05.",1,"walking"],
-["2026-12-28","16:05",70,"Castel San Pietro · pôr do sol 16:40","csp","Pôr do sol às 16:40 (sunrise-sunset.org). Do Giusti são ~1,1 km com subida, ~20 min; ou funicular. Chegar ~16:25.",0,"walking"],
-["2026-12-28","17:15",105,"Casa Felice: descanso e trocar de roupa","felice","",0,"walking"],
-["2026-12-28","19:00",0,"Jantar: Signorvino (Piazza Erbe 17B)","erbe","Reservado pelo TheFork, 2 pessoas.",0,"walking"],
-["2026-12-29","07:45",45,"Café da manhã na Casa Felice","felice","Confirmar a hora em que começa o café.",1,"walking"],
+["2026-12-28","15:20",90,"Ponte Pietra → Giardino Giusti · pôr do sol no belvedere","giusti","~18 min a pé do Duomo pela Ponte Pietra. Última entrada 16:00, fecha 17:00 (site oficial; confirmar no +39 045 803 4029). Subir ao belvedere no alto do jardim ~16:20; pôr do sol 16:40. Sair até 16:50.",1,"walking"],
+["2026-12-28","16:50",40,"Castel San Pietro · hora azul (opcional)","csp","Do Giusti ~1,1 km com subida, ~20 min. Depois do pôr do sol o mirante esvazia e a cidade acende.",0,"walking"],
+["2026-12-28","17:30",90,"Casa Felice: descanso e trocar de roupa","felice","",0,"walking"],
+["2026-12-28","19:00",0,"Jantar (lugar a definir)","erbe","",0,"walking"],
+["2026-12-29","07:30",60,"Café da manhã na Casa Felice","felice","Anfitrião confirmou em 22/12: café às 07:30.",0,"walking"],
 ["2026-12-29","08:30",22,"Ir para a estação Porta Nuova","verona_pn","~10 min a pé.",0,"walking"],
 ["2026-12-29","08:52",201,"Frecciarossa 8507 → Roma Termini 12:13","verona_pn","Assento 5A.",0,"walking"],
 ["2026-12-29","12:20",20,"Mochilas no KiBag (Termini)","kibag","€21 os dois. Fica dentro da estação, lado da Via Giolitti: depois das catracas, pegar a saída à esquerda (Via Giolitti), seguir pela calçada, entrar na galeria; é em frente ao aluguel de carros (site oficial KiBag). Aberto 7h–21h.",0,"walking"],
@@ -306,6 +306,7 @@ const E=[
 ["2026-12-29","16:15",30,"Voltar a Termini e buscar as mochilas","kibag","KiBag, lado da Via Giolitti. Fecha às 21h.",0,"transit"],
 ["2026-12-29","16:45",30,"Metrô B → Piramide","piramide","",0,"transit"],
 ["2026-12-29","17:15",0,"Check-in ilPlatano (presencial)","platano","Mandar mensagem antes (contato no Booking). Taxa €36.",0,"walking"],
+["2026-12-29","17:35",90,"Lavar e secar as roupas: Il Mastello (lavanderia self-service)","mastello","Via Marmorata 129, ~300 m do apartamento (~5 min a pé). Self-service com lavadoras e secadoras. Aberta todos os dias, 08–20h (Google Maps, conferido em 22/12; uma avaliação fala em mudança de horário sem aviso). Lavar ~35 min + secar ~35 min: começar até ~18h para terminar antes das 20h. Forma de pagamento e venda de sabão no local não confirmadas: levar moedas e um pouco de sabão. Alternativa: anúncios do apartamento citam máquina de lavar (confirmar com o anfitrião); aí lavar lá e estender até o dia 31.",1,"walking"],
 ["2026-12-29","19:30",0,"Jantar no Testaccio","testaccio_m","",0,"walking"],
 ["2026-12-30","06:45",15,"Bilhete de metrô (Piramide)","piramide","Tap&go ou BIT já comprado. Se faltar BIT, comprar na máquina.",0,"walking"],
 ["2026-12-30","07:00",45,"Metrô Piramide → Ottaviano","ottaviano","Linha B até Termini, depois linha A até Ottaviano (~40 min). Metrô abre 5h30.",0,"transit"],
@@ -336,11 +337,10 @@ const E=[
 const T=[
 ["t1","Comprar no app Trenord: Sondrio → Milano C.le 27/12, início 05:00 (€12 cada)","2026-12-26","Conferido 15/12: RE 2813 05:28. Tirano → Sondrio fica para o dia."],
 ["t2","Perguntar à Casa Felice a hora do café da manhã de 29/12","2026-12-20","Mochilas no dia 27 já confirmadas."],
-["t3","Confirmar com Sondrio: chegada ~17:30–18:30 e saída às 04:40","2026-12-20","Mensagem no WhatsApp dizia 05:00."],
 ["t7","Corrigir nome no ingresso do Coliseu (Pires → Pies)","2026-12-22","Pedido de troca de sobrenome enviado em 21/12 pelo formulário oficial. Esperar o e-mail (brunoapies@) com o ingresso novo."],
 ["t8","Imprimir o bilhete do NightJet em A4","2026-12-23",""],
 ["t9","Dinheiro em espécie: sacar ≥ €110 em Tirano (26/12) e CHF 7 para a taxa de Zurique","2026-12-25","O dinheiro está na Revolut: só Sondrio (€59) e as taxas de Verona (€14) e Roma (€36) exigem espécie. A taxa de Zurique dá para pagar no app do hotel (e-mail de 26/08); aí não precisa de franco."],
-["t10","Mensagem ao anfitrião de Roma antes de chegar (contato no Booking)","2026-12-29",""]
+["t10","Mensagem ao anfitrião de Roma antes de chegar (contato no Booking)","2026-12-29","Perguntar também se o apartamento tem máquina de lavar (lavatrice) e varal (stendino)."]
 ];
 
 const DOCS_DIR="https://drive.google.com/drive/folders/1ERiYY_UTprmIuaNDOq4QEVX7mkVbYAgM";
@@ -367,7 +367,7 @@ const docUrl=id=>"https://drive.google.com/file/d/"+id+"/view";
 // Contatos. tel: só dígitos com +. wa: 1 = mostrar botão WhatsApp.
 const HOSP=[
  {p:"fassbind",de:"2026-12-25",ate:"2026-12-26",nome:"Züri by Fassbind",end:"Heinrichstrasse 254, Zürich",tel:"+41444481818",mail:"z@byf.ch",n:"Recepção 24h. O hotel só se comunica por e-mails @byf.ch ou @book-onlinenow.net e nunca pede pagamento por WhatsApp."},
- {p:"stelvio",de:"2026-12-26",ate:"2026-12-27",nome:"Affittacamere Stelvio",end:"Via Stelvio 23, Sondrio",tel:"+393480123927",wa:1,n:"Não responde pelo Booking: usar este número. Pagar €59 em dinheiro."},
+ {p:"stelvio",de:"2026-12-26",ate:"2026-12-27",nome:"Affittacamere Stelvio",end:"Via Stelvio 23, Sondrio",tel:"+393480123927",wa:1,n:"Self check-in: no dia 26 ele pede os documentos e manda as instruções pelo WhatsApp. €59 em dinheiro, deixar no quarto na saída; chaves no lugar onde foram pegas."},
  {p:"felice",de:"2026-12-27",ate:"2026-12-29",nome:"Casa Felice (anfitrião)",end:"Corso Porta Nuova 3, Verona",tel:"+393288411133",wa:1,n:"Entrada pela porta ao lado da loja Redoro, Scala B, 1º andar."},
  {p:"platano",de:"2026-12-29",ate:"2027-01-01",nome:"ilPlatano-Testaccio",end:"Via Ginori 7, Roma",tel:"+393382348828",wa:1,n:""}];
 const SOS=[["112","Emergência","Itália, Alemanha e Suíça",1],["117","Polícia","Suíça"],["144","Ambulância","Suíça"],["118","Bombeiros","Suíça"]];
